@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng dẫn sử dụng — DocScan XLA</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/guide.css') }}" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">DS</div>
+        <div>
+          <h1>Hướng dẫn sử dụng</h1>
+          <p class="subtitle">DocScan XLA · Ứng dụng quét tài liệu tự động</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="/" class="btn btn-primary btn-sm">&larr; Quay lại Quét tài liệu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container guide-container">
+    <section class="card guide-hero">
+      <div>
+        <h2>Cách sử dụng ứng dụng trong 5 bước</h2>
+        <p class="muted">
+          Hướng dẫn các thao tác ngay bên trong giao diện DocScan XLA: từ tải ảnh, căn chỉnh 4 góc,
+          nhận diện văn bản (OCR) đến xuất PDF và tra cứu nhanh các mã lỗi.
+          <br />
+          <span class="small">Phần cài đặt và mở ứng dụng từ bên ngoài xem trong tệp <code>README.md</code>.</span>
+        </p>
+      </div>
+      <div class="guide-tabs" role="tablist" aria-label="Chọn nội dung xem">
+        <button type="button" class="btn btn-chip active" data-tab="all" role="tab" aria-selected="true">Tất cả</button>
+        <button type="button" class="btn btn-chip" data-tab="usage" role="tab" aria-selected="false">Hướng dẫn 5 bước</button>
+        <button type="button" class="btn btn-chip" data-tab="errors" role="tab" aria-selected="false">Tra cứu lỗi nhanh</button>
+      </div>
+    </section>
+
+    <section class="guide-section" data-section="usage">
+      <div class="section-heading">
+        <h2>Hướng dẫn sử dụng trực quan (5 bước)</h2>
+        <p class="muted small">Thực hiện lần lượt từ Bước 1 đến Bước 5 ngay trên màn hình quét tài liệu.</p>
+      </div>
+
+      <div class="steps-cards-grid">
+        <article class="card step-guide-card">
+          <div class="step-badge">Bước 1</div>
+          <div class="step-svg" aria-hidden="true">
+            <svg viewBox="0 0 180 96" fill="none">
+              <rect x="14" y="18" width="90" height="60" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" />
+              <path d="M59 56V36M59 36l-8 8M59 36l8 8" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="116" y="24" width="50" height="48" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+              <circle cx="141" cy="48" r="10" fill="#fff" stroke="#1d4ed8" stroke-width="2" />
+              <circle cx="141" cy="48" r="4" fill="#1d4ed8" />
+            </svg>
+          </div>
+          <h3>Tải ảnh hoặc Mở Camera</h3>
+          <ul>
+            <li>Kéo thả hoặc nhấn <strong>Chọn ảnh</strong> để tải 1 hoặc nhiều ảnh (<code>.jpg</code>, <code>.png</code>, <code>.webp</code>, <code>.bmp</code>, <code>.tif</code>).</li>
+            <li>Hoặc nhấn <strong>Mở Camera</strong> để chụp trực tiếp từ webcam/điện thoại.</li>
+            <li>Có thể chuyển qua lại giữa các trang ở thanh <strong>Trang 1, Trang 2…</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="card step-guide-card">
+          <div class="step-badge">Bước 2</div>
+          <div class="step-svg" aria-hidden="true">
+            <svg viewBox="0 0 180 96" fill="none">
+              <rect x="18" y="12" width="144" height="72" rx="6" fill="#e2e8f0" />
+              <polygon points="48,22 132,16 146,78 36,74" fill="#ffffff" stroke="#16a34a" stroke-width="2.5" />
+              <line x1="60" y1="36" x2="122" y2="32" stroke="#cbd5e1" stroke-width="3" />
+              <line x1="58" y1="48" x2="128" y2="46" stroke="#cbd5e1" stroke-width="3" />
+              <line x1="55" y1="60" x2="112" y2="59" stroke="#cbd5e1" stroke-width="3" />
+              <circle cx="48" cy="22" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5" />
+              <circle cx="132" cy="16" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5" />
+              <circle cx="146" cy="78" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5" />
+              <circle cx="36" cy="74" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5" />
+            </svg>
+          </div>
+          <h3>Kiểm tra, kéo 4 góc hoặc Toàn ảnh</h3>
+          <ul>
+            <li>Ứng dụng tự tìm 4 góc và làm phẳng trang ngay lập tức.</li>
+            <li>Nếu góc chưa sát mép (hoặc báo <code>DOCUMENT_NOT_FOUND</code>), kéo <strong>4 chấm đỏ</strong> về đúng mép giấy hoặc bấm <strong>Toàn ảnh</strong> để lấy nguyên ảnh gốc.</li>
+            <li>Nhấn <strong>Áp dụng cắt</strong> để cập nhật lại ảnh bên phải.</li>
+          </ul>
+        </article>
+
+        <article class="card step-guide-card">
+          <div class="step-badge">Bước 3</div>
+          <div class="step-svg" aria-hidden="true">
+            <svg viewBox="0 0 180 96" fill="none">
+              <rect x="20" y="14" width="60" height="68" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2" />
+              <line x1="30" y1="30" x2="68" y2="30" stroke="#1e293b" stroke-width="3" />
+              <line x1="30" y1="44" x2="62" y2="44" stroke="#475569" stroke-width="2.5" />
+              <line x1="30" y1="56" x2="66" y2="56" stroke="#475569" stroke-width="2.5" />
+              <line x1="96" y1="32" x2="162" y2="32" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" />
+              <circle cx="136" cy="32" r="6" fill="#1d4ed8" />
+              <line x1="96" y1="54" x2="162" y2="54" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" />
+              <circle cx="122" cy="54" r="6" fill="#16a34a" />
+              <rect x="96" y="68" width="28" height="12" rx="4" fill="#1d4ed8" />
+              <rect x="128" y="68" width="34" height="12" rx="4" fill="#e2e8f0" />
+            </svg>
+          </div>
+          <h3>Xoay, Sáng/Tương phản &amp; Lọc</h3>
+          <ul>
+            <li>Dùng nút <code>-90°</code> / <code>+90°</code> nếu ảnh bị ngang hoặc ngược chiều.</li>
+            <li>Kéo thanh <strong>Độ sáng</strong> và <strong>Tương phản</strong> để chữ rõ hơn.</li>
+            <li>Tài liệu bị bóng đổ chọn <strong>Scan Đen-Trắng</strong>; tài liệu màu chọn <strong>Tăng nét màu</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="card step-guide-card">
+          <div class="step-badge">Bước 4</div>
+          <div class="step-svg" aria-hidden="true">
+            <svg viewBox="0 0 180 96" fill="none">
+              <rect x="18" y="16" width="60" height="64" rx="6" fill="#fff" stroke="#64748b" stroke-width="2" />
+              <text x="28" y="42" font-size="14" fill="#0f172a" font-weight="700">Aa</text>
+              <line x1="28" y1="54" x2="68" y2="54" stroke="#94a3b8" stroke-width="2.5" />
+              <line x1="28" y1="64" x2="60" y2="64" stroke="#94a3b8" stroke-width="2.5" />
+              <path d="M84 48h18m0 0l-5-5m5 5l-5 5" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="108" y="16" width="54" height="64" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+              <line x1="118" y1="32" x2="152" y2="32" stroke="#1d4ed8" stroke-width="2.5" />
+              <line x1="118" y1="44" x2="148" y2="44" stroke="#1d4ed8" stroke-width="2.5" />
+              <line x1="118" y1="56" x2="144" y2="56" stroke="#1d4ed8" stroke-width="2.5" />
+              <text x="118" y="71" font-size="8.5" fill="#1e3a8a" font-weight="700">vie + eng</text>
+            </svg>
+          </div>
+          <h3>Nhận diện chữ (OCR)</h3>
+          <ul>
+            <li>Chọn ngôn ngữ (<strong>Tiếng Việt + Tiếng Anh</strong>, Việt hoặc Anh) và bộ nhận diện (chế độ <strong>Tự động</strong>, <strong>VietOCR</strong> cho chữ viết tay, hoặc <strong>Tesseract</strong> cho văn bản A4).</li>
+            <li>Nhấn <strong>Chạy OCR trang này</strong> để trích xuất văn bản và xem độ tin cậy (<code>%</code>).</li>
+            <li>Có thể sửa trực tiếp hoặc nhấn <strong>Sao chép văn bản</strong> để dán sang Word.</li>
+          </ul>
+        </article>
+
+        <article class="card step-guide-card">
+          <div class="step-badge">Bước 5</div>
+          <div class="step-svg" aria-hidden="true">
+            <svg viewBox="0 0 180 96" fill="none">
+              <path d="M22 28a6 6 0 016-6h32l8 8h84a6 6 0 016 6v40a6 6 0 01-6 6H28a6 6 0 01-6-6V28z" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+              <rect x="44" y="38" width="38" height="34" rx="4" fill="#fff" stroke="#dc2626" stroke-width="2" />
+              <text x="51" y="59" font-size="11" fill="#dc2626" font-weight="800">PDF</text>
+              <rect x="92" y="38" width="44" height="14" rx="3" fill="#fff" stroke="#2563eb" stroke-width="1.5" />
+              <text x="99" y="48.5" font-size="8.5" fill="#1d4ed8" font-weight="700">page.png</text>
+              <rect x="92" y="58" width="44" height="14" rx="3" fill="#fff" stroke="#16a34a" stroke-width="1.5" />
+              <text x="101" y="68.5" font-size="8.5" fill="#15803d" font-weight="700">ocr.txt</text>
+            </svg>
+          </div>
+          <h3>Xuất PDF &amp; Lưu cố định</h3>
+          <ul>
+            <li>Đặt tên tài liệu và chọn <strong>Nội dung xuất PDF</strong>: mặc định <strong>Văn bản đã nhận diện (OCR)</strong> (bôi đen/copy được) hoặc đổi sang <strong>Hình ảnh tài liệu quét</strong>.</li>
+            <li>Bấm <strong>Thư mục lưu</strong> ở thanh tiêu đề nếu muốn đổi nơi lưu mặc định.</li>
+            <li>Mỗi lần nhấn <strong>Xuất PDF &amp; Lưu tất cả trang</strong> sẽ lưu <code>.pdf</code>, <code>_ocr.txt</code> (bản chữ thuần), <code>page_XX.png</code> (ảnh đối chiếu) và <code>metadata.json</code> (thông tin lịch sử).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide-section" data-section="errors">
+      <div class="section-heading">
+        <h2>Bảng tra cứu mã lỗi &amp; Cách xử lý nhanh</h2>
+        <p class="muted small">Khi thấy banner màu vàng hoặc đỏ trên trang quét, đối chiếu mã lỗi bên dưới để khắc phục.</p>
+      </div>
+
+      <div class="error-cards-grid">
+        <article class="card error-guide-card err-red">
+          <div class="err-tag">INVALID_FILE_FORMAT</div>
+          <h3>Định dạng ảnh không hợp lệ</h3>
+          <p><strong>Nguyên nhân:</strong> Tệp rỗng, bị hỏng hoặc không phải tệp ảnh.</p>
+          <p><strong>Cách xử lý:</strong> Chọn tệp <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.webp</code>, <code>.bmp</code>, <code>.tif</code> hoặc xuất lại ảnh.</p>
+        </article>
+
+        <article class="card error-guide-card err-red">
+          <div class="err-tag">FILE_TOO_LARGE</div>
+          <h3>Dung lượng tệp vượt 20 MB</h3>
+          <p><strong>Nguyên nhân:</strong> Ảnh quá nặng vượt giới hạn bảo vệ bộ nhớ.</p>
+          <p><strong>Cách xử lý:</strong> Giảm độ phân giải hoặc nén nhẹ ảnh sang JPG trước khi tải lên.</p>
+        </article>
+
+        <article class="card error-guide-card err-amber">
+          <div class="err-tag">IMAGE_QUALITY_WARNING</div>
+          <h3>Ảnh mờ / thiếu sáng / lóa</h3>
+          <p><strong>Nguyên nhân:</strong> Ảnh bị rung mờ, quá tối hoặc cháy sáng.</p>
+          <p><strong>Cách xử lý:</strong> Vẫn quét được, nhưng nên chụp lại đủ sáng hoặc bật <strong>Làm sắc nét</strong> / tăng <strong>Độ sáng</strong>.</p>
+        </article>
+
+        <article class="card error-guide-card err-amber">
+          <div class="err-tag">DOCUMENT_NOT_FOUND</div>
+          <h3>Không tự tìm thấy khung giấy</h3>
+          <p><strong>Nguyên nhân:</strong> Nền quá nhiễu, thiếu tương phản hoặc tài liệu chiếm dưới 10% khung hình.</p>
+          <p><strong>Cách xử lý:</strong> Kéo <strong>4 điểm đỏ thủ công</strong> ở Khung 1 về đúng mép giấy rồi nhấn <strong>Áp dụng cắt</strong>.</p>
+        </article>
+
+        <article class="card error-guide-card err-red">
+          <div class="err-tag">OCR_ENGINE_UNAVAILABLE</div>
+          <h3>Thiếu bộ nhận diện OCR hoặc gói ngôn ngữ</h3>
+          <p><strong>Nguyên nhân:</strong> Máy chưa cài <code>tesseract.exe</code> hoặc thiếu tệp <code>vie.traineddata</code> / <code>eng.traineddata</code> (hoặc chưa cài EasyOCR/VietOCR).</p>
+          <p><strong>Cách xử lý:</strong> Mở lại ứng dụng theo hướng dẫn cài đặt trong tệp <code>README.md</code> khi có Internet.</p>
+        </article>
+
+        <article class="card error-guide-card err-red">
+          <div class="err-tag">OCR_FAILED</div>
+          <h3>Nhận diện văn bản thất bại</h3>
+          <p><strong>Nguyên nhân:</strong> Ảnh quá nhiễu, quá nghiêng hoặc chữ quá mờ khiến OCR gặp lỗi.</p>
+          <p><strong>Cách xử lý:</strong> Căn phẳng lại 4 góc, chuyển bộ lọc <strong>Scan Đen-Trắng</strong> và bật <strong>Làm sắc nét</strong>.</p>
+        </article>
+
+        <article class="card error-guide-card err-red">
+          <div class="err-tag">PDF_EXPORT_FAILED</div>
+          <h3>Chuyển đổi PDF thất bại</h3>
+          <p><strong>Nguyên nhân:</strong> Danh sách trang rỗng hoặc dữ liệu ảnh bị lỗi.</p>
+          <p><strong>Cách xử lý:</strong> Đảm bảo có ít nhất 1 trang hợp lệ ở thanh ảnh thu nhỏ rồi nhấn Xuất PDF lại.</p>
+        </article>
+
+        <article class="card error-guide-card err-red">
+          <div class="err-tag">STORAGE_WRITE_FAILED</div>
+          <h3>Không ghi được vào thư mục cố định</h3>
+          <p><strong>Nguyên nhân:</strong> Đường dẫn không hợp lệ, là tên tệp tin hoặc không có quyền ghi.</p>
+          <p><strong>Cách xử lý:</strong> Nhấn nút <strong>Thư mục lưu</strong> ở góc trên phải và chọn thư mục hợp lệ trên máy.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/guide.js') }}"></script>
+</body>
+</html>

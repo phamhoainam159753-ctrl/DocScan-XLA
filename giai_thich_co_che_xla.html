@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giải thích Chức năng &amp; Cơ chế hoạt động — DocScan XLA (Đề 4)</title>
+  <style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --border: #d9e0e8;
+  --text: #1b2430;
+  --muted: #5a6778;
+  --primary: #1d4ed8;
+  --ok-bg: #e7f6ec;
+  --ok-text: #146c38;
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.48;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.status-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid #b7e4c7;
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 20px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.22rem;
+}
+
+.hero-card p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f3f6fa;
+  color: var(--text);
+  padding: 6px 12px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-chip.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.section-heading p {
+  margin: 4px 0 0;
+}
+
+.pipeline-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pipeline-flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.pipeline-node {
+  flex: 1 0 132px;
+  min-width: 128px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+  color: var(--text);
+  padding: 10px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  font-family: inherit;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.pipeline-node:hover {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+
+.pipeline-node.active {
+  border-color: var(--primary);
+  background: #dbeafe;
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+}
+
+.node-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.pipeline-node strong {
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.node-ch {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.pipeline-arrow {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex: 0 0 auto;
+}
+
+.pipeline-inspector {
+  border: 1px solid #bfdbfe;
+  background: #f8fbff;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.inspector-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #1e3a8a;
+}
+
+.pill-ok {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  font-size: 0.87rem;
+}
+
+.inspector-grid strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.inspector-grid p {
+  margin: 0;
+  color: #334155;
+}
+
+.feature-group-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.feature-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feature-group h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--primary);
+}
+
+.feature-item {
+  font-size: 0.86rem;
+}
+
+.feature-item strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.feature-item p {
+  margin: 0;
+  color: #334155;
+}
+
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.arch-card h3 {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+  color: var(--primary);
+}
+
+.arch-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.87rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.82em;
+  background: #eef2f6;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+@media (max-width: 980px) {
+  .feature-group-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner,
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .feature-group-grid,
+  .arch-grid,
+  .inspector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pipeline-flow {
+    flex-direction: column;
+    align-items: stretch;
+    overflow-x: visible;
+  }
+
+  .pipeline-node {
+    flex: none;
+    min-width: 0;
+    flex-direction: row;
+    text-align: left;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .node-ch {
+    margin-left: auto;
+  }
+
+  .pipeline-arrow {
+    text-align: center;
+    transform: rotate(90deg);
+    line-height: 1;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">XLA</div>
+        <div>
+          <h1>Giải thích Chức năng &amp; Cơ chế hoạt động</h1>
+          <p class="subtitle">DocScan XLA · Tài liệu nguyên lý &amp; thuật toán Đề 4 (FIT.HNUE)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-pill">Mở độc lập · Không cần chạy server</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card hero-card">
+      <div>
+        <h2>Tài liệu trình bày nguyên lý &amp; kiến trúc hệ thống</h2>
+        <p class="muted">
+          Tệp này tách riêng khỏi giao diện người dùng để phục vụ học tập, thuyết trình và bảo vệ đồ án
+          môn Xử lý ảnh số (Đề 4). Nhấn đúp mở trực tiếp trên trình duyệt không cần Internet hay Flask.
+        </p>
+      </div>
+      <div class="tab-bar" role="tablist" aria-label="Chọn phần xem">
+        <button type="button" class="btn-chip active" data-tab="all" role="tab" aria-selected="true">Tất cả</button>
+        <button type="button" class="btn-chip" data-tab="pipeline" role="tab" aria-selected="false">Pipeline XLA (7 bước)</button>
+        <button type="button" class="btn-chip" data-tab="mapping" role="tab" aria-selected="false">Đối chiếu Đề 4 (1–1)</button>
+        <button type="button" class="btn-chip" data-tab="arch" role="tab" aria-selected="false">Kiến trúc mã nguồn</button>
+      </div>
+    </section>
+
+    <section class="section-block" data-section="pipeline">
+      <div class="section-heading">
+        <h2>Pipeline Xử lý ảnh tương tác (7 bước)</h2>
+        <p class="muted small">Nhấn vào từng khối trong sơ đồ để xem mục đích, thuật toán theo giáo trình (Chương 1–7) và tệp mã nguồn phụ trách.</p>
+      </div>
+
+      <div class="card pipeline-card">
+        <div class="pipeline-flow" role="list">
+          <button type="button" class="pipeline-node active" data-stage="ingest" role="listitem">
+            <span class="node-num">1</span>
+            <strong>Đọc ảnh &amp; EXIF</strong>
+            <span class="node-ch">Chương 1</span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="pipeline-node" data-stage="quality" role="listitem">
+            <span class="node-num">2</span>
+            <strong>Kiểm tra mờ/sáng</strong>
+            <span class="node-ch">Ch. 2 &amp; Ch. 4</span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="pipeline-node" data-stage="clahe" role="listitem">
+            <span class="node-num">3</span>
+            <strong>Lab + CLAHE</strong>
+            <span class="node-ch">Ch. 2 &amp; Ch. 5</span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="pipeline-node" data-stage="morph" role="listitem">
+            <span class="node-num">4</span>
+            <strong>Hình thái &amp; Khử nhiễu</strong>
+            <span class="node-ch">Ch. 3 &amp; Ch. 6</span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="pipeline-node" data-stage="detect" role="listitem">
+            <span class="node-num">5</span>
+            <strong>Dò 4 góc tài liệu</strong>
+            <span class="node-ch">Ch. 6 &amp; Ch. 7</span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="pipeline-node" data-stage="warp" role="listitem">
+            <span class="node-num">6</span>
+            <strong>Làm phẳng &amp; Chỉnh sửa</strong>
+            <span class="node-ch">Ch. 2, 3, 5, 6</span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="pipeline-node" data-stage="output" role="listitem">
+            <span class="node-num">7</span>
+            <strong>OCR, PDF &amp; Lưu trữ</strong>
+            <span class="node-ch">Đầu ra Đề 4</span>
+          </button>
+        </div>
+
+        <div class="pipeline-inspector" aria-live="polite">
+          <div class="inspector-head">
+            <h3 id="insTitle">1. Đọc ảnh &amp; Chuẩn hóa hướng EXIF</h3>
+            <span id="insChapter" class="pill-ok">Chương 1</span>
+          </div>
+          <div class="inspector-grid">
+            <div>
+              <strong>Mục đích</strong>
+              <p id="insPurpose"></p>
+            </div>
+            <div>
+              <strong>Thuật toán / Kỹ thuật áp dụng</strong>
+              <p id="insAlgo"></p>
+            </div>
+            <div>
+              <strong>Vì sao cần bước này?</strong>
+              <p id="insWhy"></p>
+            </div>
+            <div>
+              <strong>Tệp mã nguồn phụ trách</strong>
+              <p><code id="insFile"></code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" data-section="mapping">
+      <div class="section-heading">
+        <h2>Đối chiếu 1–1 toàn bộ chức năng theo Đề 4</h2>
+        <p class="muted small">Giải thích ngắn gọn từng hạng mục trong đề bài và cách ứng dụng thực hiện bên trong.</p>
+      </div>
+
+      <div class="feature-group-grid">
+        <div class="card feature-group">
+          <h3>I. Tính năng cơ bản</h3>
+          <div class="feature-item">
+            <strong>1. Tự động phát hiện &amp; cắt tài liệu</strong>
+            <p>Thử lần lượt 3 chiến lược: biên <code>Canny + Contours</code> &rarr; phân ngưỡng <code>Otsu + Morphology</code> &rarr; dự phòng <code>Hough Lines</code> tìm giao 4 cạnh. Sau đó sắp xếp 4 góc và biến đổi phối cảnh (<code>warpPerspective</code>) để dựng trang thẳng.</p>
+          </div>
+          <div class="feature-item">
+            <strong>2. Chỉnh sửa hình ảnh</strong>
+            <p>Kéo thả chỉnh tay 4 góc trên <code>&lt;canvas&gt;</code>, xoay <code>±90°</code>, chỉnh Sáng/Tương phản chống tràn số <code>uint8</code>, làm sắc nét (Unsharp Masking), và 5 bộ lọc (<code>Gốc</code>, <code>Tăng nét màu</code>, <code>Ảnh xám</code>, <code>Scan Đen-Trắng</code> khử bóng, <code>Scan Otsu</code>).</p>
+          </div>
+          <div class="feature-item">
+            <strong>3. Chuyển đổi hình ảnh sang PDF</strong>
+            <p>Dùng <code>ReportLab</code> đóng gói 1 hoặc nhiều trang thành 1 file PDF chuẩn, tự chọn khổ A4 dọc/ngang theo tỷ lệ trang và kiểm tra header <code>%PDF-</code> trước khi lưu.</p>
+          </div>
+          <div class="feature-item">
+            <strong>4. Nhận diện nội dung (OCR)</strong>
+            <p>Tiền xử lý xám + phóng to ảnh nhỏ + CLAHE rồi chạy <code>Tesseract OCR</code> hỗ trợ <code>vie+eng</code>, <code>vie</code>, <code>eng</code>. Văn bản trích xuất có thể sửa, sao chép và tự lưu thành file <code>.txt</code>.</p>
+          </div>
+        </div>
+
+        <div class="card feature-group">
+          <h3>II. Các chức năng khác</h3>
+          <div class="feature-item">
+            <strong>1. Giao diện đơn giản, trực quan</strong>
+            <p>Thiết kế 1 trang rõ ràng theo đúng luồng 1 &rarr; 2 &rarr; 3 &rarr; 4, chạy offline không phụ thuộc CDN, tự co giãn gọn gàng trên Desktop (<code>1440px</code>) và Mobile (<code>375px</code>).</p>
+          </div>
+          <div class="feature-item">
+            <strong>2. Lưu trữ thư mục cố định</strong>
+            <p>Mặc định lưu vào <code>scanned_documents/</code> và đổi được sang bất kỳ thư mục nào qua nút <strong>Thư mục lưu</strong> (lưu cấu hình trong <code>config.json</code>). Mỗi bản quét có đủ <code>.pdf</code>, <code>page_XX.png</code>, <code>_ocr.txt</code>, <code>metadata.json</code>.</p>
+          </div>
+          <div class="feature-item">
+            <strong>3. Tương thích nhiều loại ảnh &amp; nguồn</strong>
+            <p>Hỗ trợ ảnh từ máy tính, ảnh điện thoại (tự xoay theo nhãn EXIF) và chụp trực tiếp từ Camera/Webcam với các định dạng <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.webp</code>, <code>.bmp</code>, <code>.tif</code>, <code>.tiff</code>.</p>
+          </div>
+        </div>
+
+        <div class="card feature-group">
+          <h3>III. Các yêu cầu khác</h3>
+          <div class="feature-item">
+            <strong>1. Xử lý lỗi &amp; báo cáo chi tiết</strong>
+            <p>Mọi lỗi trả về JSON chuẩn gồm <code>code</code>, <code>title</code>, <code>detail</code> và <code>suggestion</code>. Không phát hiện được tài liệu sẽ cảnh báo rõ và tự mở khung 4 góc thủ công thay vì treo ứng dụng.</p>
+          </div>
+          <div class="feature-item">
+            <strong>2. Kiểm thử tự động</strong>
+            <p>Bộ <code>pytest</code> trong thư mục <code>tests/</code> kiểm thử 5 điều kiện ánh sáng/phối cảnh (sáng đều, nghiêng phối cảnh, bóng đổ, thiếu sáng, nền nhiễu), ảnh không có tài liệu, ảnh mờ, OCR, xuất PDF nhiều trang, lưu trữ và API.</p>
+          </div>
+          <div class="feature-item">
+            <strong>3. Hướng dẫn sử dụng</strong>
+            <p>Tích hợp trực tiếp hướng dẫn 6 bước &amp; tra cứu lỗi trong app tại <code>/guide</code>; đồng thời cung cấp <code>README.md</code> và tệp giải thích cơ chế độc lập này.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" data-section="arch">
+      <div class="section-heading">
+        <h2>Kiến trúc mã nguồn &amp; Luồng dữ liệu</h2>
+        <p class="muted small">Phân tách rõ Backend xử lý ảnh, Giao diện Web người dùng, Bộ kiểm thử và Tài liệu nguyên lý.</p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="card arch-card">
+          <h3>Backend Python (<code>app/</code>)</h3>
+          <ul>
+            <li><code>app/core/io_utils.py</code> — Đọc/ghi ảnh Unicode &amp; xoay EXIF.</li>
+            <li><code>app/core/quality.py</code> — Đánh giá mờ (FFT/Laplacian) &amp; sáng (Histogram).</li>
+            <li><code>app/core/detector.py</code> — Dò 4 góc (Canny, Otsu, Hough) &amp; làm phẳng.</li>
+            <li><code>app/core/enhancer.py</code> — Xoay, sáng/tương phản, bộ lọc Scan.</li>
+            <li><code>app/core/ocr_engine.py</code> — Tesseract OCR (<code>vie+eng</code>).</li>
+            <li><code>app/core/pdf_exporter.py</code> — Xuất PDF nhiều trang (ReportLab).</li>
+            <li><code>app/core/storage.py</code> — Lưu gói tệp vào thư mục cố định.</li>
+            <li><code>app/routes.py</code> &amp; <code>app/errors.py</code> — REST API &amp; mã lỗi chuẩn.</li>
+          </ul>
+        </div>
+        <div class="card arch-card">
+          <h3>Frontend &amp; Kiểm thử</h3>
+          <ul>
+            <li><code>templates/index.html</code> — Giao diện quét chính (1 trang).</li>
+            <li><code>templates/guide.html</code> — Hướng dẫn sử dụng cho người dùng (<code>/guide</code>).</li>
+            <li><code>static/css/</code> &amp; <code>static/js/</code> — CSS/JS thuần tách file.</li>
+            <li><code>start.bat</code> &amp; <code>scripts/launch.ps1</code> — Khởi chạy 1-Click tự động.</li>
+            <li><code>tests/</code> — 21 test case <code>pytest</code> bao phủ toàn bộ pipeline.</li>
+            <li><code>giai_thich_co_che_xla.html</code> (tệp HTML độc lập) — Tài liệu nguyên lý riêng.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+(function () {
+  const STAGES = {
+    ingest: {
+      title: "1. Đọc ảnh & Chuẩn hóa hướng EXIF",
+      chapter: "Chương 1",
+      purpose: "Đọc an toàn tệp ảnh từ máy tính, điện thoại hoặc camera và chuyển về ma trận OpenCV BGR uint8.",
+      algo: "Kiểm tra định dạng/dung lượng (tối đa 20 MB), dùng Pillow ImageOps.exif_transpose() để tự xoay đúng chiều ảnh chụp từ điện thoại, hỗ trợ đường dẫn Unicode tiếng Việt.",
+      why: "Ảnh điện thoại thường bị lưu xoay 90° trong thẻ EXIF; cv2.imread() trực tiếp dễ lỗi với đường dẫn có dấu tiếng Việt.",
+      file: "app/core/io_utils.py",
+    },
+    quality: {
+      title: "2. Đánh giá độ mờ & độ sáng ảnh",
+      chapter: "Chương 2 & Chương 4",
+      purpose: "Phát hiện sớm ảnh mờ, rung tay, quá tối hoặc cháy sáng để cảnh báo người dùng trước khi quét & OCR.",
+      algo: "Histogram (độ sáng trung bình, độ lệch chuẩn tương phản, tỷ lệ vùng tối/sáng) kết hợp Phương sai Laplacian và Tỷ lệ năng lượng tần số cao trong phổ FFT 2D.",
+      why: "Ảnh mờ hoặc thiếu sáng làm đứt biên giấy và tụt độ chính xác OCR. Cảnh báo sớm giúp người dùng chỉnh sáng hoặc chụp lại kịp thời.",
+      file: "app/core/quality.py",
+    },
+    clahe: {
+      title: "3. Tăng tương phản cục bộ trên không gian Lab",
+      chapter: "Chương 2 & Chương 5",
+      purpose: "Tách rõ tờ giấy trắng khỏi nền bàn ngay cả khi có bóng đổ hoặc ánh sáng không đều.",
+      algo: "Chuyển BGR → Lab, chỉ áp dụng CLAHE (clipLimit=2.5, tileGridSize=8×8) lên kênh độ sáng L rồi ghép lại.",
+      why: "Xử lý trên kênh L giúp tăng tương phản mạnh mà không làm biến dạng màu sắc thực của tài liệu.",
+      file: "app/core/detector.py",
+    },
+    morph: {
+      title: "4. Hình thái học & Khử nhiễu giữ cạnh",
+      chapter: "Chương 3 & Chương 6",
+      purpose: "Làm sạch chi tiết chữ, bảng biểu bên trong trang giấy để đường bao ngoài của tờ giấy nổi bật nhất.",
+      algo: "Phép Đóng hình thái học (MORPH_CLOSE, kernel ellipse 15×15, 2 lần) kết hợp lọc Bilateral và GaussianBlur.",
+      why: "Nếu không xóa chữ bên trong, thuật toán dò biên sẽ bị rối bởi hàng trăm nét chữ thay vì chỉ thấy 4 cạnh tờ giấy.",
+      file: "app/core/detector.py",
+    },
+    detect: {
+      title: "5. Dò 4 góc tài liệu đa chiến lược",
+      chapter: "Chương 6 & Chương 7",
+      purpose: "Tìm đúng 4 đỉnh tứ giác lồi của trang giấy với diện tích hợp lệ (10%–98.5% khung hình, góc 35°–145°).",
+      algo: "Chiến lược A: Auto-Canny + Contours (approxPolyDP). Chiến lược B: Phân ngưỡng Otsu / Otsu ngược / Canny đóng biên. Chiến lược C (dự phòng): Biến đổi Hough xác suất tìm giao điểm 4 đường biên.",
+      why: "Phối hợp 3 chiến lược giúp ứng dụng hoạt động ổn định cả khi ảnh nghiêng, bóng đổ, thiếu sáng hay nền phức tạp.",
+      file: "app/core/detector.py",
+    },
+    warp: {
+      title: "6. Làm phẳng phối cảnh & Chỉnh sửa ảnh",
+      chapter: "Chương 2, 3, 5, 6",
+      purpose: "Dựng trang giấy nghiêng thành hình chữ nhật phẳng như máy scan và áp dụng các chỉnh sửa trực quan.",
+      algo: "Perspective Transform (getPerspectiveTransform + warpPerspective); xoay ±90°; Brightness/Contrast chống tràn uint8; Gray World White Balance; Adaptive Scan khử bóng (cv2.divide); Otsu; Unsharp Masking.",
+      why: "Mọi thao tác chỉnh sửa luôn tính lại từ ảnh gốc nên kéo 4 góc hoặc đổi bộ lọc nhiều lần không bị giảm chất lượng ảnh.",
+      file: "app/core/detector.py & app/core/enhancer.py",
+    },
+    output: {
+      title: "7. Nhận diện OCR, Xuất PDF & Lưu thư mục cố định",
+      chapter: "Đầu ra Đề 4",
+      purpose: "Trích xuất văn bản Việt+Anh, đóng gói PDF 1 hoặc nhiều trang và lưu trữ tập trung trên máy.",
+      algo: "Tesseract OCR (--oem 3 --psm 6, vie+eng) sau chuẩn hóa xám/CLAHE; ReportLab tạo PDF A4 dọc/ngang tự động; lưu gói tệp gồm PDF, page_XX.png, _ocr.txt và metadata.json.",
+      why: "Đáp ứng trọn vẹn quy trình quét → lưu trữ cố định → tái sử dụng nội dung văn bản đúng yêu cầu Đề 4.",
+      file: "app/core/ocr_engine.py, pdf_exporter.py, storage.py",
+    },
+  };
+
+  const insTitle = document.getElementById("insTitle");
+  const insChapter = document.getElementById("insChapter");
+  const insPurpose = document.getElementById("insPurpose");
+  const insAlgo = document.getElementById("insAlgo");
+  const insWhy = document.getElementById("insWhy");
+  const insFile = document.getElementById("insFile");
+  const pipelineNodes = document.querySelectorAll(".pipeline-node[data-stage]");
+  const tabButtons = document.querySelectorAll(".tab-bar [data-tab]");
+  const sections = document.querySelectorAll(".section-block[data-section]");
+
+  function selectStage(stageKey) {
+    const info = STAGES[stageKey];
+    if (!info) return;
+    pipelineNodes.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.stage === stageKey);
+    });
+    insTitle.textContent = info.title;
+    insChapter.textContent = info.chapter;
+    insPurpose.textContent = info.purpose;
+    insAlgo.textContent = info.algo;
+    insWhy.textContent = info.why;
+    insFile.textContent = info.file;
+  }
+
+  function selectTab(tabKey) {
+    tabButtons.forEach((btn) => {
+      const active = btn.dataset.tab === tabKey;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    sections.forEach((sec) => {
+      const show = tabKey === "all" || sec.dataset.section === tabKey;
+      sec.classList.toggle("hidden", !show);
+    });
+  }
+
+  pipelineNodes.forEach((btn) => {
+    btn.addEventListener("click", () => selectStage(btn.dataset.stage));
+  });
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => selectTab(btn.dataset.tab));
+  });
+
+  selectStage("ingest");
+})();
+  </script>
+</body>
+</html>

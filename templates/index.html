@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocScan XLA — Ứng dụng Quét Tài Liệu Tự Động</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">DS</div>
+        <div>
+          <h1>DocScan XLA</h1>
+          <p class="subtitle">Quét tài liệu tự động · Đề 4 Xử lý ảnh số</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="ocrStatusBadge" class="status-badge status-neutral">OCR: đang kiểm tra...</span>
+        <a href="/guide" class="btn btn-secondary btn-sm">Hướng dẫn sử dụng</a>
+        <button id="openSettingsBtn" type="button" class="btn btn-secondary btn-sm">
+          Thư mục lưu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="alertContainer" class="alert-stack" aria-live="polite"></section>
+
+    <section class="card upload-card">
+      <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Tải ảnh tài liệu lên">
+        <input id="fileInput" type="file" accept="image/*" multiple hidden />
+        <div class="drop-content">
+          <div class="drop-icon" aria-hidden="true">↑</div>
+          <div>
+            <strong>Tải ảnh tài liệu từ máy tính hoặc điện thoại</strong>
+            <p class="muted">Kéo thả hoặc nhấn để chọn nhiều ảnh (.jpg, .png, .webp, .bmp, .tif)</p>
+          </div>
+        </div>
+      </div>
+      <div class="source-buttons">
+        <button id="selectFileBtn" type="button" class="btn btn-primary">Chọn ảnh</button>
+        <button id="openCameraBtn" type="button" class="btn btn-secondary">Mở Camera</button>
+      </div>
+    </section>
+
+    <section id="pageStripSection" class="card strip-card hidden">
+      <div class="strip-header">
+        <strong id="pageCountLabel">0 trang</strong>
+        <span class="muted small">Chọn trang để chỉnh sửa, OCR hoặc xóa</span>
+      </div>
+      <div id="pageStrip" class="page-strip"></div>
+    </section>
+
+    <section id="workspaceSection" class="workspace hidden">
+      <div class="workspace-grid">
+        <div class="card editor-card">
+          <div class="card-head">
+            <h2>1. Ảnh gốc &amp; 4 góc tài liệu</h2>
+            <span id="detectBadge" class="pill pill-ok">Tự động phát hiện</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="cornerCanvas" width="600" height="450"></canvas>
+          </div>
+          <div class="card-foot">
+            <p class="muted small">Kéo 4 điểm đỏ để căn chỉnh lại vùng tài liệu nếu cần.</p>
+            <div class="foot-actions">
+              <button id="fullImageBtn" type="button" class="btn btn-secondary btn-sm">Toàn ảnh</button>
+              <button id="resetCornersBtn" type="button" class="btn btn-secondary btn-sm">Khôi phục góc</button>
+              <button id="applyCropBtn" type="button" class="btn btn-primary btn-sm">Áp dụng cắt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card preview-card">
+          <div class="card-head">
+            <h2>2. Tài liệu đã quét &amp; Chỉnh sửa</h2>
+            <span id="processedSizeLabel" class="muted small">—</span>
+          </div>
+          <div class="preview-wrap">
+            <img id="processedPreview" alt="Ảnh tài liệu sau khi làm phẳng và chỉnh sửa" />
+          </div>
+          <div class="controls-grid">
+            <div class="control-row">
+              <span class="control-label">Xoay ảnh</span>
+              <div class="btn-group">
+                <button id="rotateLeftBtn" type="button" class="btn btn-secondary btn-sm">↺ -90°</button>
+                <button id="rotateRightBtn" type="button" class="btn btn-secondary btn-sm">↻ +90°</button>
+                <span id="rotateValue" class="muted small value-pill">0°</span>
+              </div>
+            </div>
+
+            <label class="control-row" for="brightnessRange">
+              <span class="control-label">Độ sáng: <strong id="brightnessValue">0</strong></span>
+              <input id="brightnessRange" type="range" min="-100" max="100" step="5" value="0" />
+            </label>
+
+            <label class="control-row" for="contrastRange">
+              <span class="control-label">Tương phản: <strong id="contrastValue">1.00</strong></span>
+              <input id="contrastRange" type="range" min="0.5" max="2.0" step="0.05" value="1.0" />
+            </label>
+
+            <div class="control-row">
+              <span class="control-label">Bộ lọc Scan</span>
+              <div id="modeButtons" class="mode-group">
+                <button type="button" class="btn btn-chip active" data-mode="original">Gốc</button>
+                <button type="button" class="btn btn-chip" data-mode="color_enhance">Tăng nét màu</button>
+                <button type="button" class="btn btn-chip" data-mode="grayscale">Ảnh xám</button>
+                <button type="button" class="btn btn-chip" data-mode="bw_adaptive">Scan Đen-Trắng</button>
+                <button type="button" class="btn btn-chip" data-mode="bw_otsu">Scan Otsu</button>
+              </div>
+            </div>
+
+            <div class="control-row control-inline">
+              <label class="checkbox-label" for="sharpenCheck">
+                <input id="sharpenCheck" type="checkbox" />
+                Làm sắc nét (Unsharp Masking)
+              </label>
+              <button id="resetEnhanceBtn" type="button" class="btn btn-secondary btn-sm">Đặt lại</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <details id="stepsDetails" class="card steps-card">
+        <summary>Xem các bước tiền xử lý ảnh</summary>
+        <div id="stepsGrid" class="steps-grid"></div>
+      </details>
+
+      <div class="bottom-grid">
+        <section class="card">
+          <div class="card-head">
+            <h2>3. Nhận diện văn bản (OCR)</h2>
+            <select id="ocrLangSelect" aria-label="Ngôn ngữ OCR">
+              <option value="vie+eng">Tiếng Việt + Tiếng Anh</option>
+              <option value="vie">Chỉ Tiếng Việt</option>
+              <option value="eng">Chỉ Tiếng Anh</option>
+            </select>
+          </div>
+          <div class="ocr-actions">
+            <select id="ocrEngineSelect" aria-label="Engine OCR">
+              <option value="auto">Tự động (EasyOCR + VietOCR)</option>
+              <option value="vietocr">VietOCR AI (chữ viết tay Việt/Anh)</option>
+              <option value="easyocr">EasyOCR AI (chữ in/ảnh chụp/màu)</option>
+              <option value="tesseract">Tesseract (văn bản A4)</option>
+            </select>
+            <select id="ocrPsmSelect" aria-label="Chế độ bố cục OCR">
+              <option value="auto">Tự động (tốt nhất)</option>
+              <option value="6">Đoạn văn chuẩn (PSM 6)</option>
+              <option value="11">Chữ thưa / Nhãn mác (PSM 11)</option>
+              <option value="3">Bố cục tự do (PSM 3)</option>
+            </select>
+            <button id="runOcrBtn" type="button" class="btn btn-primary btn-sm">Chạy OCR trang này</button>
+            <button id="copyOcrBtn" type="button" class="btn btn-secondary btn-sm">Sao chép văn bản</button>
+            <span id="ocrMeta" class="muted small"></span>
+          </div>
+          <textarea id="ocrOutput" rows="8" placeholder="Nội dung văn bản nhận diện sẽ hiển thị tại đây..."></textarea>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>4. Xuất PDF &amp; Lưu thư mục cố định</h2>
+            <span id="outputDirBadge" class="muted small truncate"></span>
+          </div>
+          <div class="export-form">
+            <label for="docNameInput" class="control-label">Tên tài liệu PDF</label>
+            <input id="docNameInput" type="text" placeholder="Ví dụ: bao_cao_xu_ly_anh" value="tai_lieu_quet" />
+            <label for="exportModeSelect" class="control-label">Nội dung xuất PDF</label>
+            <select id="exportModeSelect" aria-label="Nội dung xuất PDF">
+              <option value="text">Văn bản đã nhận diện (OCR)</option>
+              <option value="image">Hình ảnh tài liệu quét</option>
+            </select>
+            <button id="exportPdfBtn" type="button" class="btn btn-primary">
+              Xuất PDF &amp; Lưu tất cả trang
+            </button>
+          </div>
+          <div id="exportResult" class="export-result hidden"></div>
+
+          <div class="history-wrap">
+            <div class="history-head">
+              <strong>Tài liệu đã lưu gần đây</strong>
+              <button id="refreshHistoryBtn" type="button" class="btn btn-secondary btn-sm">Làm mới</button>
+            </div>
+            <div id="historyList" class="history-list">
+              <p class="muted small">Chưa có tài liệu nào được lưu.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="cameraModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="cameraModalTitle">Chụp tài liệu từ Camera</h3>
+        <button id="closeCameraBtn" type="button" class="btn btn-secondary btn-sm">Đóng</button>
+      </div>
+      <div class="camera-body">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <p id="cameraError" class="camera-error hidden"></p>
+      </div>
+      <div class="modal-foot">
+        <button id="capturePhotoBtn" type="button" class="btn btn-primary">Chụp &amp; Quét ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="settingsModalTitle">Cấu hình thư mục lưu cố định</h3>
+        <button id="closeSettingsBtn" type="button" class="btn btn-secondary btn-sm">Đóng</button>
+      </div>
+      <div class="settings-body">
+        <label for="outputDirInput" class="control-label">Đường dẫn thư mục lưu tài liệu đã quét</label>
+        <input id="outputDirInput" type="text" placeholder="scanned_documents hoặc D:\TaiLieuQuet" />
+        <p class="muted small">
+          Mỗi lần xuất PDF, hệ thống sẽ tạo một thư mục con chứa file PDF, các trang ảnh PNG, file văn bản OCR (.txt) và metadata.json.
+        </p>
+        <div id="ocrStatusDetail" class="info-box"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="saveSettingsBtn" type="button" class="btn btn-primary">Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay hidden" aria-live="polite">
+    <div class="spinner"></div>
+    <span id="loadingText">Đang xử lý ảnh...</span>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/canvas_editor.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

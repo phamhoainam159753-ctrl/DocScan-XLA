@@ -1,0 +1,20 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Heavy / local / generated artifacts
+cũ/
+tài liệu môn học/
+scanned_documents/
+dist/
+build/
+craft_mlt_25k.pth
+DocScan_XLA_Package.zip
+*.exe
+
+# OS files
+.DS_Store
+Thumbs.db
