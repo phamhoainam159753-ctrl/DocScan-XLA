@@ -93,11 +93,24 @@ Mở trình duyệt tại địa chỉ: `http://127.0.0.1:5000`
 
 File kết quả xuất ra tại `dist\DocScan_XLA.exe`.
 
-## 4. Chạy bộ kiểm thử tự động
+## 4. Chạy bộ kiểm thử tự động & đánh giá ảnh thật
+
+### a) Kiểm thử tự động (`pytest` — **25/25 PASSED**)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 ```
+
+### b) Đánh giá trên tập ảnh thật có đáp án (`eval/`)
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate_real_images.py
+```
+
+Tập dữ liệu [eval/ground_truth.json](eval/ground_truth.json) gồm **11 ảnh thật** (4 ảnh chụp tài liệu trên bàn từ nguồn công khai không chứa thông tin cá nhân + 7 ảnh thật trong `Mẫu ảnh thử/`). Báo cáo chi tiết lưu tại [eval/EVAL_REPORT.md](eval/EVAL_REPORT.md) và [eval/eval_results.json](eval/eval_results.json):
+
+- **Phát hiện 4 góc tài liệu (4 ảnh chụp thực tế):** **4/4 (100%)**, IoU trung bình **0.9151**, sai số góc trung bình **45.66 px (2.29% đường chéo)**.
+- **OCR (11 ảnh thật):** `auto` (`EasyOCR` + `VietOCR`) đạt Char Acc TB **75.96%** (CER `0.2404`); `vietocr` đạt **69.60%**; `tesseract` đạt **56.72%** (riêng văn bản in rõ nét đạt **95.47–97.33%** và nhanh nhất ~**2.56s**/ảnh).
 
 Bộ test trong thư mục `tests/` kiểm tra:
 - Phát hiện 4 góc & làm phẳng phối cảnh trên 5 điều kiện ảnh: sáng đều, nghiêng phối cảnh mạnh, bóng đổ không đều, thiếu sáng, nền nhiễu phức tạp.

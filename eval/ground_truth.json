@@ -1,0 +1,105 @@
+[
+  {
+    "id": "real_doc_01_muo",
+    "path": "eval/images/real_doc_01_muo.jpg",
+    "category": "real_photo_doc",
+    "lang": "eng",
+    "source": "https://github.com/ColonelParrot/jscanify/blob/master/docs/images/test/test2.png",
+    "note": "Ảnh chụp tờ giấy in tiếng Anh trên mặt bàn gỗ, nghiêng phối cảnh nhẹ",
+    "corners": [[205, 184], [964, 195], [1140, 1354], [60, 1372]],
+    "expected_text": "About MUO\nFounded in 2007, MUO has grown into one of the largest online technology publications on the web. Our expertise in all things tech has resulted in millions of visitors every month and hundreds of thousands of fans on social media. We believe that technology is only as useful as the one who uses it. Our aim is to equip readers like you with the know-how to make the most of today's tech, explained in simple terms that anyone can understand. We also encourage readers to use tech in productive and meaningful ways.\nNot a tech expert yet? Every MUO article will bring you one step closer.\nTechnology, Simplified\nWe're tech enthusiasts on a mission to teach the world how to use and understand the tech in their lives. Phones, laptops, gadgets, apps, software, websites, services---if it can make your life better, we'll show you all the tips, tricks, and techniques you need to know to get the most out of what you have."
+  },
+  {
+    "id": "real_doc_02_opencv_page",
+    "path": "eval/images/real_doc_02_opencv_page.jpg",
+    "category": "real_photo_doc",
+    "lang": "eng",
+    "source": "https://github.com/helizaga/OpenCV-Document-Scanner/blob/master/images/page.jpg",
+    "note": "Ảnh chụp trang sách in kỹ thuật OpenCV trên mặt bàn gỗ, có bóng chuyển màu nhẹ và lỗ đục gáy",
+    "corners": [[178, 165], [1054, 231], [1154, 1356], [197, 1458]],
+    "expected_text": "4.3 ACCESSING AND MANIPULATING PIXELS\nOn Line 14 we manipulate the top-left pixel in the image, which is located at coordinate (0,0) and set it to have a value of (0, 0, 255). If we were reading this pixel value in RGB format, we would have a value of 0 for red, 0 for green, and 255 for blue, thus making it a pure blue color.\nHowever, as I mentioned above, we need to take special care when working with OpenCV. Our pixels are actually stored in BGR format, not RGB format.\nWe actually read this pixel as 255 for red, 0 for green, and 0 for blue, making it a red color, not a blue color.\nAfter setting the top-left pixel to have a red color on Line 14, we then grab the pixel value and print it back to console on Lines 15 and 16, just to demonstrate that we have indeed successfully changed the color of the pixel.\nAccessing and setting a single pixel value is simple enough, but what if we wanted to use NumPy's array slicing capabilities to access larger rectangular portions of the image? The code below demonstrates how we can do this:\nListing 4.3: getting_and_setting.py\n17 corner = image[0:100, 0:100]\n18 cv2.imshow(\"Corner\", corner)\n19\n20 image[0:100, 0:100] = (0, 255, 0)\n21\n22 cv2.imshow(\"Updated\", image)\n23 cv2.waitKey(0)\nOn line 17 we grab a 100 x 100 pixel region of the image. In fact, this is the top-left corner of the image! In order to grab chunks of an image, NumPy expects we provide four\n22"
+  },
+  {
+    "id": "real_doc_03_hello_card",
+    "path": "eval/images/real_doc_03_hello_card.jpg",
+    "category": "real_photo_doc",
+    "lang": "eng",
+    "source": "https://github.com/joellijo32/Document-Scanner-using-OpenCV/blob/main/assets/1.jpg",
+    "note": "Ảnh chụp thẻ giấy viết tay nghiêng phối cảnh mạnh trên nền tối",
+    "corners": [[72, 237], [356, 115], [471, 262], [183, 438]],
+    "expected_text": "Hello!"
+  },
+  {
+    "id": "real_doc_04_speech_ballot",
+    "path": "eval/images/real_doc_04_speech_ballot.jpg",
+    "category": "real_photo_doc",
+    "lang": "eng",
+    "source": "https://github.com/joellijo32/Document-Scanner-using-OpenCV/blob/main/assets/2.jpg",
+    "note": "Ảnh chụp biểu mẫu in đặt trên laptop nền nhiễu phức tạp (kiểm thử biên tài liệu)",
+    "corners": [[152, 161], [1010, 215], [1076, 1480], [41, 1524]],
+    "expected_text": "Speech & Debate Assosiation\nSPEECH BALLOT\nJudge Name\nJudge # Contestant # Score Rank\nPiece Name\nComments"
+  },
+  {
+    "id": "sample_printed_vi",
+    "path": "Mẫu ảnh thử/dinh-dang-van-ban-la-gi-2.jpg",
+    "category": "printed_vi",
+    "lang": "vie",
+    "source": "local: Mẫu ảnh thử/dinh-dang-van-ban-la-gi-2.jpg",
+    "note": "Văn bản tiếng Việt in nhiều đoạn kèm tiêu đề font nghệ thuật nghiêng",
+    "expected_text": "Cảnh đẹp quê hương\nVịnh Hạ Long\nCác đảo trên Vịnh Hạ Long chủ yếu là đảo đá vôi được hình thành cách đây trên 500 triệu năm. Ẩn giấu trong những hòn đảo đá là hệ thống hang động vô cùng phong phú với măng, nhũ đá có quy mô, hình dáng, màu sắc đa dạng, huyền ảo... Một số hang động còn chứa đựng các dấu tích của người Tiền sử Hạ Long là điểm hấp dẫn khách tham quan như : Đầu Gỗ, Bồ Nâu, Sửng Sốt, Soi Nhụ, Thiên Long, Mê Cung, Tam Cung,....\nĐộng Phong Nha\nGiấu mình trong núi đá vôi, nằm trong khu rừng nguyên sinh Kẻ Bàng, được che chở bởi những cánh rừng nhiệt đới, động Phong Nha có một hệ thống hang động thật lộng lẫy với con sông ngầm được xác định là dài nhất thế giới. Động Phong Nha được đánh giá là động vào loại dài và đẹp nhất không chỉ trong khu vực mà còn trên thế giới, Phong Nha đã được UNESCO công nhận là Di sản thiên nhiên thế giới.\nĐà lạt\nTừ đồng bằng du khách đi bằng hai ngả đường bộ đến Đà Lạt sẽ cảm thấy như leo theo một \"chiếc thang\" lên trời xanh và sẽ cảm nhận nét độc đáo của thiên nhiên. Khi bước vào thành phố, du khách sẽ thấy ngay những dãy đồi tròn, dốc thoải lượn sóng nhấp nhô, chung quanh được bao phủ bởi các dãy núi cao hùng vĩ, hướng Bắc có dãy núi Lang Biang 5 đỉnh màu xanh thẳm, đỉnh cao nhất 2.165m như một đặc trưng của Đà Lạt."
+  },
+  {
+    "id": "sample_handwritten_vi_01",
+    "path": "Mẫu ảnh thử/lop-hoc-luyen-viet-chu-dep-o-ha-noi-06.webp",
+    "category": "handwritten_vi",
+    "lang": "vie",
+    "source": "local: Mẫu ảnh thử/lop-hoc-luyen-viet-chu-dep-o-ha-noi-06.webp",
+    "note": "Chữ viết tay luyện chữ đẹp tiếng Việt trên giấy ô ly, có watermark góc trái trên",
+    "expected_text": "Chữ đẹp\nChữ đẹp nào phải hoa tay\nTa chăm luyện tập hằng ngày đâu quên\nGắng công ra sức chí bền\nGian nan rèn luyện mới nên con người."
+  },
+  {
+    "id": "sample_handwritten_vi_02",
+    "path": "Mẫu ảnh thử/maxresdefault.jpg",
+    "category": "handwritten_vi",
+    "lang": "vie",
+    "source": "local: Mẫu ảnh thử/maxresdefault.jpg",
+    "note": "Chữ viết tay mực xanh tiếng Việt trên vở ô ly, có cây bút ở lề trái",
+    "expected_text": "Nếu bạn không thể sáng tạo thì hãy thử bắt chước theo người khác, tìm ra điểm khác biệt, điểm giống và khác, điểm tốt và xấu để kết hợp với những gì bạn đã có, từ đó tạo ra sản phẩm của riêng bạn."
+  },
+  {
+    "id": "sample_handwritten_en_01",
+    "path": "Mẫu ảnh thử/images (2).jpg",
+    "category": "handwritten_en",
+    "lang": "eng",
+    "source": "local: Mẫu ảnh thử/images (2).jpg",
+    "note": "Chữ viết tay tiếng Anh trên giấy kẻ ngang, lề phải hơi bị cắt chữ",
+    "expected_text": "POWER OF POSITIVE THINKING\nPositive thinking plays an important role in our life. It helps us stay hopeful, confident, and motivated even during difficult situations. A positive mind looks for solutions instead of focusing on problems. When we think positively, we develop self-belief and courage. Positive thinking reduces stress and helps us face challenges calmly. It improves mental health and brings peace of mind. Positive thinking helps us perform better in studies, work, and daily activities. It encourages us to keep trying even after failure. People with a positive attitude inspire others and create a healthy environment around them. Life is not always easy, but our attitude decides how we deal with situations. Positive thinking does not mean ignoring problems; it means believing that we can overcome them.\nIn conclusion, the power of positive thinking can change our life. By developing a positive mindset, we can achieve success, happiness, and inner strength."
+  },
+  {
+    "id": "sample_handwritten_en_02",
+    "path": "Mẫu ảnh thử/images (3).jpg",
+    "category": "handwritten_en",
+    "lang": "eng",
+    "source": "local: Mẫu ảnh thử/images (3).jpg",
+    "note": "Chữ viết tay mực xanh tiếng Anh trên giấy kẻ ngang nhiều đoạn",
+    "expected_text": "IMPORTANCE OF ENGLISH\nEnglish is one of the most important languages in the world. It is a global language used for communication, education, business, and technology. Learning English helps people connect with others from different countries and cultures.\nEnglish plays a vital role in education. Many books, research papers, and online resources are available in English. Students who know English can access better learning opportunities and gain more knowledge. It also helps in improving reading, writing, and speaking skills.\nIn today's world, English is essential for career growth. Many companies prefer employees who can communicate confidently in English. It opens doors to better jobs and professional success.\nEnglish is also useful for traveling and using modern technology.\nLearning English builds confidence and helps express thoughts clearly. It makes communication easier and more effective. With regular practice, anyone can improve their English skills.\nIn conclusion, English is a powerful tool for personal and professional development. By learning English, we can expand our opportunities, build confidence, and succeed in a competitive world."
+  },
+  {
+    "id": "sample_stylized_en_01",
+    "path": "Mẫu ảnh thử/images.jpg",
+    "category": "stylized_en",
+    "lang": "eng",
+    "source": "local: Mẫu ảnh thử/images.jpg",
+    "note": "Chữ nghệ thuật tiếng Anh trên nền giấy cổ có đầu bút máy ở góc phải",
+    "expected_text": "Write on"
+  },
+  {
+    "id": "sample_stylized_en_02",
+    "path": "Mẫu ảnh thử/images (1).jpg",
+    "category": "stylized_en",
+    "lang": "eng",
+    "source": "local: Mẫu ảnh thử/images (1).jpg",
+    "note": "Chữ thư pháp tiếng Anh tương phản cao trên nền trắng",
+    "expected_text": "Made in Vietnam"
+  }
+]

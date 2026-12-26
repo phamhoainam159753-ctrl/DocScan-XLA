@@ -3,14 +3,13 @@
 > **Trường:** Trường Đại học Sư phạm Hà Nội — Khoa Công nghệ Thông tin (FIT.HNUE)  
 > **Học phần:** Xử lý ảnh số  
 > **Đề tài:** Đề 4 — Tự động quét tài liệu  
-> **Nhóm thực hiện:** *(Điền số nhóm / tên nhóm)*  
-> **Giảng viên hướng dẫn:** *(Điền tên giảng viên)*  
+> **Nhóm thực hiện:** Nhóm 10  
+> **Giảng viên hướng dẫn:** Nguyễn Tiến Đạt  
 > **Thành viên nhóm:**
-> - Phạm Hoài Nam — MSSV: *(điền MSSV)* — Trưởng nhóm / Backend & XLA *(chỉnh sửa theo thực tế)*
-> - *(Thành viên 2)* — MSSV: *(điền MSSV)* — Vai trò: *(điền vai trò)*
-> - *(Thành viên 3)* — MSSV: *(điền MSSV)* — Vai trò: *(điền vai trò)*
+> - **Phạm Hoài Nam** — MSSV: `745102068` — Thiết kế kiến trúc, Backend Flask, lõi xử lý ảnh số (`detector`/`enhancer`/`quality`), kiểm thử tự động & đánh giá ảnh thật (50%)
+> - **Phạm Anh Quân** — MSSV: `745102085` — Giao diện người dùng (`HTML`/`CSS`/`JS`, Canvas editor, Camera), tích hợp OCR đa engine, xuất PDF, lưu trữ, đóng gói & tài liệu (50%)
 >
-> **Ngày hoàn thiện:** 20/12/2026
+> **Ngày hoàn thiện:** 26/12/2026
 
 ---
 
@@ -36,8 +35,8 @@ Xây dựng ứng dụng web chạy cục bộ **DocScan XLA** đáp ứng đầ
 - Tự động phát hiện biên, xác định 4 góc trang tài liệu và biến đổi phối cảnh làm phẳng tài liệu.
 - Cho phép người dùng chỉnh sửa linh hoạt: kéo thả 4 góc thủ công trên `<canvas>`, xoay ảnh (`-90°/+90°`), chỉnh độ sáng/tương phản, chọn 5 chế độ lọc (`Gốc`, `Tăng nét màu`, `Ảnh xám`, `Scan Đen-Trắng`, `Scan Otsu`) và bật/tắt làm sắc nét.
 - Hỗ trợ đa nguồn ảnh: chọn/kéo thả nhiều file ảnh (`.jpg`, `.jpeg`, `.png`, `.webp`, `.bmp`, `.tif`, `.tiff`, giới hạn 20 MB/ảnh, tự xoay theo EXIF) và chụp trực tiếp từ Camera/Webcam.
-- Chuyển đổi 1 hoặc nhiều trang đã quét sang tệp **PDF chuẩn A4** (tự động chọn khổ dọc/ngang).
-- Nhận diện văn bản (**OCR**) **Tiếng Việt + Tiếng Anh** bằng Tesseract OCR (`vie+eng`), sao chép nhanh và xuất kèm tệp `.txt`.
+- Chuyển đổi 1 hoặc nhiều trang đã quét sang tệp **PDF chuẩn A4** (mặc định xuất **PDF văn bản OCR** nhúng font Unicode tiếng Việt bôi đen/sao chép được; tùy chọn **PDF hình ảnh tài liệu quét**).
+- Nhận diện văn bản (**OCR**) **đa engine** Tiếng Việt + Tiếng Anh: **Tự động (`EasyOCR` + `VietOCR`)**, **`VietOCR`** (`vgg_transformer` chuyên chữ viết tay tiếng Việt) và **`Tesseract OCR`** (`vie+eng`), sao chép nhanh và xuất kèm tệp `.txt`.
 - Lưu trữ trọn bộ kết quả vào thư mục cố định có thể cấu hình trên máy tính.
 - Cung cấp hệ thống cảnh báo chất lượng ảnh, mã lỗi rõ ràng và hướng dẫn khắc phục cho người dùng.
 
@@ -47,11 +46,11 @@ Xây dựng ứng dụng web chạy cục bộ **DocScan XLA** đáp ứng đầ
 |---|---|---|
 | Backend | Python 3.11, Flask `>=3.0` | Xây dựng web server và REST API cục bộ |
 | Xử lý ảnh số | OpenCV (`opencv-python>=4.9`), NumPy `>=1.26`, Pillow `>=10.0` | Tiền xử lý, phát hiện biên, biến đổi phối cảnh, lọc ảnh, đọc EXIF |
-| Nhận diện văn bản | Tesseract OCR 5.4.0 (`pytesseract>=0.3.10`), dữ liệu `vie` + `eng` | Trích xuất văn bản Tiếng Việt & Tiếng Anh |
-| Xuất PDF | ReportLab `>=4.1`, `pypdf>=4.0` | Đóng gói ảnh thành PDF chuẩn A4, kiểm thử số trang |
+| Nhận diện văn bản | EasyOCR, VietOCR (`vgg_transformer`), Tesseract OCR 5.4.0 (`pytesseract>=0.3.10`, dữ liệu `vie` + `eng`) | Trích xuất văn bản Tiếng Việt & Tiếng Anh (chữ in, chữ màu, chữ viết tay) |
+| Xuất PDF | ReportLab `>=4.1`, `pypdf>=4.0` | Đóng gói văn bản OCR Unicode hoặc ảnh thành PDF chuẩn A4, kiểm thử số trang |
 | Frontend | HTML5, CSS3, Vanilla JavaScript, Canvas API | Giao diện kéo thả, chỉnh 4 góc trực quan, camera |
-| Kiểm thử | `pytest>=8.0` | Kiểm thử đơn vị và kiểm thử tích hợp API end-to-end |
-| Triển khai 1-click | Batch (`start.bat`) + PowerShell (`scripts/launch.ps1`) | Tự động tạo `.venv`, cài thư viện, cài Tesseract & mở trình duyệt |
+| Kiểm thử & đánh giá | `pytest>=8.0`, `scripts/evaluate_real_images.py` | 25 kiểm thử tự động & đánh giá trên 11 ảnh thật có đáp án (`eval/`) |
+| Triển khai 1-click | Batch (`start.bat`), PowerShell (`scripts/launch.ps1`), PyInstaller (`DocScan_XLA.spec`) | Tự động tạo `.venv`, cài thư viện, cài Tesseract, đóng gói `DocScan_XLA.exe` |
 
 ---
 
@@ -98,11 +97,10 @@ Các chỉ số được tính ngay khi tải ảnh lên:
 - **`bw_adaptive` (Scan Đen-Trắng):** Khử bóng đổ bằng phép chia ảnh gốc cho nền `MORPH_CLOSE` elip `25×25`, sau đó phân ngưỡng thích nghi Gaussian (`blockSize=21, C=10`). Phù hợp nhất cho tài liệu chụp bị bóng râm.
 - **`bw_otsu` (Scan Otsu):** Lọc Gaussian `5×5` + phân ngưỡng tự động Otsu. Phù hợp với tài liệu ánh sáng đều.
 
-### 2.4. Tiền xử lý và nhận diện OCR (`app/core/ocr_engine.py`)
-- Tự động tìm `tesseract.exe` theo thứ tự: `config.json` → biến môi trường `TESSERACT_CMD` → `PATH` → các đường dẫn cài đặt phổ biến trên Windows.
-- Ưu tiên thư mục `tessdata` cạnh file thực thi Tesseract; nếu không có thì tự động dùng `tessdata/` đi kèm trong dự án (`eng.traineddata`, `vie.traineddata`).
-- Nếu ảnh có cạnh ngắn `< 600 px`, tự động phóng to (`INTER_CUBIC`, tối đa `2.5×`) để chữ rõ hơn, sau đó áp dụng CLAHE nhẹ (`clipLimit=1.8`).
-- Gọi Tesseract với cấu hình `--oem 3 --psm 6` và ngôn ngữ mặc định `vie+eng`.
+### 2.4. Tiền xử lý và nhận diện OCR đa engine (`app/core/ocr_engine.py`)
+- **Chế độ `auto` (mặc định):** Ưu tiên chạy `EasyOCR`; nếu văn bản rỗng hoặc độ tin cậy `< 55%` và có sẵn `VietOCR` thì tự động chạy `VietOCR` (`vgg_transformer`) và chọn kết quả có độ tin cậy cao hơn. Nếu không có EasyOCR thì tự rơi về `Tesseract`.
+- **Chế độ `vietocr`:** Dùng bộ dò vùng dòng của EasyOCR kết hợp mô hình `vgg_transformer` của VietOCR (tối ưu cho chữ viết tay và chữ nghệ thuật tiếng Việt).
+- **Chế độ `tesseract`:** Tự động tìm `tesseract.exe` theo thứ tự: `config.json` → biến môi trường `TESSERACT_CMD` → `PATH` → các đường dẫn cài đặt phổ biến trên Windows. Ưu tiên thư mục `tessdata` cạnh file thực thi Tesseract hoặc dùng `tessdata/` đi kèm dự án (`eng.traineddata`, `vie.traineddata`). Ảnh cạnh ngắn `< 600 px` được phóng to (`INTER_CUBIC`, tối đa `2.5×`) kèm CLAHE nhẹ (`clipLimit=1.8`), thử các biến thể và chế độ bố cục (`--oem 3 --psm {3,6,11}`).
 
 ---
 
@@ -171,8 +169,15 @@ DocScan_XLA/
 ├── docs/                      # Tài nguyên trang minh họa cơ chế XLA
 ├── tessdata/                  # Dữ liệu OCR offline (eng.traineddata, vie.traineddata)
 ├── scripts/
-│   └── launch.ps1             # Script PowerShell tự động thiết lập & khởi chạy
-├── tests/                     # Bộ kiểm thử pytest (21 test cases)
+│   ├── launch.ps1             # Script PowerShell tự động thiết lập & khởi chạy
+│   ├── build_report.py        # Tạo báo cáo BAO_CAO_XLA_NHOM.docx & .pdf
+│   └── evaluate_real_images.py # Đánh giá phát hiện 4 góc & OCR trên ảnh thật có đáp án
+├── eval/
+│   ├── images/                # 4 ảnh chụp tài liệu thật công khai
+│   ├── ground_truth.json      # Tập đáp án chuẩn cho 11 ảnh thật (4 góc + văn bản gốc)
+│   ├── eval_results.json      # Kết quả đo chi tiết (IoU, sai số góc, CER, WER)
+│   └── EVAL_REPORT.md         # Báo cáo đánh giá chi tiết trên tập ảnh thật
+├── tests/                     # Bộ kiểm thử pytest (25 test cases)
 ├── config.json                # Cấu hình output_dir, tesseract_cmd, default_ocr_lang
 ├── requirements.txt           # Danh sách thư viện Python
 ├── run.py                     # Điểm khởi chạy server Flask
@@ -235,57 +240,68 @@ py -3.11 -m venv .venv
 ## 5. Kiểm thử & Đánh giá kết quả
 
 ### 5.1. Kết quả kiểm thử tự động (`pytest`)
-Toàn bộ bộ kiểm thử tự động đã được thực thi và đạt **21/21 test cases PASSED** trong `1.78 giây`:
+Toàn bộ bộ kiểm thử tự động trong thư mục `tests/` đã được thực thi và đạt **25/25 test cases PASSED (100%)** trong `80.66 giây` (đã bao gồm thời gian nạp mô hình `EasyOCR` ở lượt chạy đầu):
 
-```text
-tests/test_api.py::test_api_end_to_end_flow                                 PASSED
-tests/test_detector.py::test_detect_and_warp_various_conditions[uniform_doc_scene]      PASSED
-tests/test_detector.py::test_detect_and_warp_various_conditions[perspective_doc_scene]  PASSED
-tests/test_detector.py::test_detect_and_warp_various_conditions[shadow_doc_scene]       PASSED
-tests/test_detector.py::test_detect_and_warp_various_conditions[low_light_doc_scene]    PASSED
-tests/test_detector.py::test_detect_and_warp_various_conditions[noisy_bg_doc_scene]     PASSED
-tests/test_detector.py::test_detect_no_document_raises_standard_error       PASSED
-tests/test_detector.py::test_quality_warnings_blurry_and_low_light          PASSED
-tests/test_enhancer.py::test_rotation_dimensions                            PASSED
-tests/test_enhancer.py::test_brightness_contrast_no_overflow                PASSED
-tests/test_enhancer.py::test_enhance_modes_and_sharpen[original]            PASSED
-tests/test_enhancer.py::test_enhance_modes_and_sharpen[color_enhance]       PASSED
-tests/test_enhancer.py::test_enhance_modes_and_sharpen[grayscale]           PASSED
-tests/test_enhancer.py::test_enhance_modes_and_sharpen[bw_adaptive]         PASSED
-tests/test_enhancer.py::test_enhance_modes_and_sharpen[bw_otsu]             PASSED
-tests/test_ocr.py::test_ocr_vietnamese_and_english                          PASSED
-tests/test_ocr.py::test_ocr_unavailable_raises_error                        PASSED
-tests/test_pdf_and_storage.py::test_export_single_and_multipage_pdf         PASSED
-tests/test_pdf_and_storage.py::test_export_empty_pdf_raises_error           PASSED
-tests/test_pdf_and_storage.py::test_save_and_list_document_bundle           PASSED
-tests/test_pdf_and_storage.py::test_verify_output_dir_invalid_path_is_file  PASSED
+| Tệp kiểm thử | Số test | Kịch bản kiểm tra chính | Kết quả |
+|---|---:|---|---|
+| `tests/test_api.py` | 1 | Kiểm thử luồng end-to-end REST API: quét ảnh, chỉnh tham số, chạy OCR, xuất PDF, đọc cài đặt và lịch sử. | PASSED |
+| `tests/test_detector.py` | 8 | Dò 4 góc trên 5 điều kiện ảnh (sáng đều, nghiêng phối cảnh mạnh, bóng đổ, thiếu sáng, nền nhiễu); bỏ qua mảng tối bám viền; trả mã `DOCUMENT_NOT_FOUND` khi không có giấy; cảnh báo mờ và thiếu sáng. | PASSED |
+| `tests/test_enhancer.py` | 7 | Đúng kích thước khi xoay ảnh; chỉnh độ sáng và tương phản không tràn số `uint8`; chạy đúng 5 bộ lọc (`original`, `color_enhance`, `grayscale`, `bw_adaptive`, `bw_otsu`) kèm làm sắc nét. | PASSED |
+| `tests/test_ocr.py` | 3 | Nhận diện văn bản tiếng Việt và tiếng Anh; đọc chữ màu trên nền thưa kèm metadata độ tin cậy; báo lỗi `OCR_ENGINE_UNAVAILABLE` khi thiếu engine. | PASSED |
+| `tests/test_pdf_and_storage.py` | 6 | Xuất PDF ảnh 1 trang và nhiều trang; xuất PDF văn bản OCR tiếng Việt bôi đen/sao chép được; báo lỗi khi danh sách trang hoặc văn bản rỗng; lưu trữ thư mục cố định và chặn đường dẫn ghi không hợp lệ. | PASSED |
 
-============================== 21 passed in 1.78s ==============================
+### 5.2. Đánh giá trên tập ảnh thật có đáp án (`eval/`)
+Nhóm đã xây dựng bộ dữ liệu kiểm thử gồm **11 ảnh thật** tại `eval/ground_truth.json` (gồm **4 ảnh chụp tài liệu trên mặt bàn** từ nguồn công khai không chứa thông tin cá nhân + **7 ảnh thật** trong `Mẫu ảnh thử/`). Chạy tái lập bằng lệnh:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate_real_images.py
 ```
 
-### 5.2. Bao phủ các kịch bản kiểm thử
-- **Phát hiện biên trong 5 điều kiện ánh sáng & nền:** Sáng đều (`uniform`), nghiêng phối cảnh mạnh (`perspective`), bóng đổ không đều (`shadow`), thiếu sáng (`low_light`), nền nhiễu phức tạp (`noisy_bg`).
-- **Xử lý chất lượng & lỗi:** Phát hiện cảnh báo ảnh mờ (FFT + Laplacian) và ảnh thiếu sáng; trả mã lỗi chuẩn `DOCUMENT_NOT_FOUND` khi ảnh không có tài liệu; trả lỗi `OCR_ENGINE_UNAVAILABLE` khi thiếu Tesseract.
-- **Chỉnh sửa ảnh:** Đúng kích thước khi xoay, không tràn số `uint8` khi tăng/giảm sáng & tương phản cực đại, hoạt động đúng cả 5 bộ lọc và chế độ làm sắc nét.
-- **Xuất PDF & lưu trữ:** Kiểm tra header `%PDF-` và số trang thực tế cho cả PDF 1 trang & nhiều trang; chặn đường dẫn lưu không hợp lệ; kiểm tra chống path traversal khi tải file.
+#### a) Đánh giá phát hiện 4 góc tài liệu (4 ảnh chụp thực tế)
+- **Tỷ lệ phát hiện thành công:** **4/4 (100.00%)**
+- **IoU trung bình:** **0.9151**
+- **Sai số góc trung bình:** **45.66 px (2.29% đường chéo ảnh)**
+
+| Ảnh | Kích thước | Phương pháp | IoU | Sai số góc TB (px) | % đường chéo | Thời gian (s) |
+|---|---|---|---:|---:|---:|---:|
+| `real_doc_01_muo` | 1200×1600 | `contour_otsu` | 0.8814 | 53.53 | 2.68% | 0.094 |
+| `real_doc_02_opencv_page` | 1200×1600 | `contour_otsu` | 0.9964 | 2.41 | 0.12% | 0.059 |
+| `real_doc_03_hello_card` | 500×561 | `contour_canny` | 1.0000 | 0.00 | 0.00% | 0.050 |
+| `real_doc_04_speech_ballot` | 1200×1600 | `contour_canny_closed` | 0.7826 | 126.70 | 6.34% | 0.074 |
+
+#### b) Đánh giá OCR theo engine trên toàn bộ 11 ảnh thật
+
+| Engine | Số ảnh | Độ chính xác ký tự TB (%) | CER TB | Độ chính xác từ TB (%) | WER TB | Thời gian TB (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| `auto` (`EasyOCR` + fallback `VietOCR`) | 11 | **75.96%** | **0.2404** | 40.86% | 0.5914 | 6.43 |
+| `vietocr` (`vgg_transformer`) | 11 | 69.60% | 0.3040 | 37.61% | 0.6239 | 16.56 |
+| `tesseract` (`vie+eng`) | 11 | 56.72% | 0.4397 | **45.82%** | **0.5691** | **2.56** |
+
+#### c) Nhận xét & phân tích lỗi sai thực tế
+- **Văn bản in rõ nét** (`sample_printed_vi`, `real_doc_02_opencv_page`): `tesseract` đạt độ chính xác ký tự rất cao (**97.33%** và **95.47%**), thời gian nhanh nhất (~2.5–4.6 giây/ảnh).
+- **Chữ viết tay tiếng Việt** (`sample_handwritten_vi_01`, `sample_handwritten_vi_02`): chế độ `auto` tự động chuyển sang `vietocr`, đạt **70.18%** ký tự trung bình — vượt trội so với `tesseract` (**13.01%**).
+- **Chữ nghệ thuật tiếng Anh** (`sample_stylized_en_01`, `sample_stylized_en_02`): `vietocr` đạt **74.16%** ký tự và `auto` đạt **60.41%**, trong khi `tesseract` chỉ đạt **19.59%**.
+- **Ảnh chụp nền nhiễu / cắt lề** (`real_doc_01_muo`, `real_doc_04_speech_ballot`): vết sáng trên mặt gỗ và đồ vật quanh laptop làm góc trên-trái trượt nhẹ (IoU giảm xuống `0.8814` và `0.7826`), kéo theo độ chính xác OCR giảm (`58.71%` trên `real_doc_01_muo` với `auto`). Người dùng có thể kéo tay lại 4 điểm đỏ trên giao diện `<canvas>` trước khi chạy OCR để khắc phục.
+- Chi tiết từng ảnh xem thêm tại `eval/EVAL_REPORT.md` và `eval/eval_results.json`.
 
 ### 5.3. Đánh giá ưu điểm và hạn chế
 - **Ưu điểm:**
   - Chạy hoàn toàn cục bộ, bảo mật dữ liệu tài liệu cá nhân.
-  - Tự động hóa cao từ phát hiện biên, làm phẳng, khử bóng đổ đến xuất PDF và OCR tiếng Việt.
+  - Tự động hóa cao từ phát hiện biên, làm phẳng, khử bóng đổ đến xuất PDF văn bản OCR Unicode hoặc PDF hình ảnh.
+  - Kết hợp 3 engine OCR (`EasyOCR`, `VietOCR`, `Tesseract`) giúp xử lý tốt cả chữ in chuẩn lẫn chữ viết tay/chữ nghệ thuật.
   - Có giao diện trực quan hiển thị từng bước tiền xử lý XLA, hỗ trợ tốt cho việc học và bảo vệ đề tài.
-  - Gói triển khai nhẹ (~5 MB), tích hợp `start.bat` 1-click giúp thành viên nhóm chạy dễ dàng.
+  - Hỗ trợ khởi chạy `start.bat` 1-click và bản đóng gói độc lập `DocScan_XLA.exe` (~77 MB).
 - **Hạn chế:**
   - Phiên làm việc (`PAGES`) hiện lưu trong RAM nên khi tắt server các trang chưa xuất PDF sẽ không giữ lại (các trang đã xuất PDF vẫn còn nguyên trong `scanned_documents/`).
-  - Độ chính xác OCR phụ thuộc vào độ nét ảnh đầu vào và phông chữ (chữ viết tay chưa phải thế mạnh của Tesseract).
-  - Cần Python 3.11 và lần chạy đầu cần mạng để cài đặt thư viện/Tesseract.
+  - Độ chính xác dò biên vẫn có thể bị lệch khi nền quanh giấy chứa nhiều vật sáng/nhiễu (`IoU = 0.7826` ở `real_doc_04_speech_ballot`).
+  - Bản đóng gói `.exe` chỉ tích hợp `Tesseract OCR` để giữ dung lượng gọn nhẹ; `EasyOCR` và `VietOCR` cần chạy từ môi trường Python.
 
 ---
 
 ## 6. Kết luận & Hướng phát triển
 
 ### 6.1. Kết luận
-Dự án **DocScan XLA** đã hoàn thành đầy đủ các yêu cầu của **Đề 4 — Tự động quét tài liệu**, kết hợp nhuần nhuyễn lý thuyết Xử lý ảnh số (Chương 1–7) vào một ứng dụng thực tiễn có giao diện đơn giản, trực quan, dễ cài đặt và được kiểm chứng bằng 21 test cases tự động (100% pass).
+Dự án **DocScan XLA** đã hoàn thành đầy đủ các yêu cầu của **Đề 4 — Tự động quét tài liệu**, kết hợp nhuần nhuyễn lý thuyết Xử lý ảnh số (Chương 1–7) vào một ứng dụng thực tiễn có giao diện đơn giản, trực quan, dễ cài đặt, vượt qua **25/25 test cases tự động (100% pass)** và được kiểm chứng thực nghiệm trên **11 ảnh thật có đáp án chuẩn** (phát hiện 4 góc đạt **4/4**, IoU trung bình **0.9151**; OCR `auto` đạt độ chính xác ký tự TB **75.96%**).
 
 ### 6.2. Hướng phát triển
 - Tạo **PDF có lớp văn bản tìm kiếm được** (*searchable PDF*) nhúng trực tiếp kết quả OCR.
@@ -313,10 +329,9 @@ Dự án **DocScan XLA** đã hoàn thành đầy đủ các yêu cầu của **
 | `STORAGE_WRITE_FAILED` | Thư mục lưu không hợp lệ hoặc không có quyền ghi | Chọn thư mục hợp lệ có quyền ghi tại nút **Thư mục lưu**. |
 | `PAGE_NOT_FOUND` | Không tìm thấy `page_id` trong phiên hiện tại | Tải lại ảnh tài liệu. |
 
-### 7.2. Bảng phân công nhiệm vụ nhóm (mẫu chỉnh sửa trước khi nộp)
+### 7.2. Bảng phân công nhiệm vụ nhóm (Nhóm 10)
 
-| Thành viên | MSSV | Công việc phụ trách | Mức độ hoàn thành |
-|---|---|---|---|
-| Phạm Hoài Nam | *(điền MSSV)* | Thiết kế kiến trúc, xử lý ảnh (detector/enhancer/quality), kiểm thử | 100% |
-| *(Thành viên 2)* | *(điền MSSV)* | Giao diện người dùng (HTML/CSS/JS, canvas editor, camera) | *(điền %)* |
-| *(Thành viên 3)* | *(điền MSSV)* | Tích hợp OCR, xuất PDF, lưu trữ, viết báo cáo & slide thuyết trình | *(điền %)* |
+| Thành viên | MSSV | Công việc phụ trách | Tỷ lệ đóng góp |
+|---|---|---|---:|
+| Phạm Hoài Nam | `745102068` | Thiết kế kiến trúc backend Flask (`app/__init__.py`, `config.py`, `errors.py`, `routes.py`); xây dựng lõi xử lý ảnh số (`io_utils.py`, `quality.py`, `detector.py`, `enhancer.py`); thiết kế bộ kiểm thử tự động `pytest` (25 test cases) và đánh giá trên tập ảnh thật có đáp án (`eval/`, `scripts/evaluate_real_images.py`). | 50% (5/10) |
+| Phạm Anh Quân | `745102085` | Xây dựng giao diện người dùng (`index.html`, `guide.html`, `style.css`, `guide.css`) và logic trình duyệt (`api.js`, `camera.js`, `canvas_editor.js`, `guide.js`, `main.js`); tích hợp OCR đa engine (`ocr_engine.py`), xuất PDF (`pdf_exporter.py`), lưu trữ (`storage.py`); hoàn thiện `start.bat`, đóng gói `DocScan_XLA.exe` và tài liệu báo cáo. | 50% (5/10) |

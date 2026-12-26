@@ -657,9 +657,11 @@ def build_docx(output_docx: Path) -> None:
         13,
         bold=True,
         before=0,
-        after=36,
+        after=16,
     )
-    center_line("SINH VIÊN THỰC HIỆN", 12.5, bold=True, before=18, after=14)
+    center_line("Giảng viên hướng dẫn: Nguyễn Tiến Đạt", 12.5, bold=True, before=4, after=4)
+    center_line("Nhóm thực hiện: Nhóm 10", 12.5, bold=False, before=0, after=18)
+    center_line("SINH VIÊN THỰC HIỆN", 12.5, bold=True, before=10, after=12)
 
     # Borderless member table matching cover sample
     mem_tbl = doc.add_table(rows=3, cols=2)
@@ -1074,7 +1076,7 @@ def build_docx(output_docx: Path) -> None:
     _h2(doc, "1. Kết quả kiểm thử tự động")
     _p(
         doc,
-        "Toàn bộ bộ kiểm thử tự động bằng pytest trong thư mục tests/ đã được chạy kiểm chứng và đạt 25/25 test cases PASSED (100%). Thời gian thực thi toàn bộ bộ test (kể cả nạp mô hình EasyOCR ở lượt chạy đầu) là 68.57 giây. Các nhóm kịch bản kiểm thử gồm:",
+        "Toàn bộ bộ kiểm thử tự động bằng pytest trong thư mục tests/ đã được chạy kiểm chứng và đạt 25/25 test cases PASSED (100%). Thời gian thực thi toàn bộ bộ test (kể cả nạp mô hình EasyOCR ở lượt chạy đầu) là 80.66 giây. Các nhóm kịch bản kiểm thử gồm:",
         first_line_cm=0.8,
         space_after=4,
     )
@@ -1119,14 +1121,64 @@ def build_docx(output_docx: Path) -> None:
         cell_pad_v=45,
     )
 
-    _h2(doc, "2. Kết quả đạt được")
+    _h2(doc, "2. Đánh giá trên tập ảnh thật có đáp án")
+    _p(
+        doc,
+        "Nhóm đã xây dựng tập dữ liệu kiểm thử gồm 11 ảnh thật tại eval/ground_truth.json (4 ảnh chụp tài liệu trên bàn từ nguồn công khai không chứa thông tin cá nhân kết hợp 7 ảnh thật trong thư mục Mẫu ảnh thử/) và chạy đánh giá tự động bằng scripts/evaluate_real_images.py. Kết quả chi tiết lưu tại eval/eval_results.json và eval/EVAL_REPORT.md.",
+        first_line_cm=0.8,
+        space_after=3,
+    )
+    _p(
+        doc,
+        "Đánh giá phát hiện 4 góc tài liệu trên 4 ảnh chụp thực tế đạt tỷ lệ thành công 4/4 (100%), IoU trung bình 0.9151 và sai số góc trung bình 45.66 px (2.29% đường chéo ảnh):",
+        first_line_cm=0.8,
+        space_after=3,
+    )
+    _add_styled_table(
+        doc,
+        headers=["Ảnh", "Kích thước", "Phương pháp", "IoU", "Sai số góc TB", "% đường chéo"],
+        rows=[
+            ["real_doc_01_muo", "1200x1600", "contour_otsu", "0.8814", "53.53 px", "2.68%"],
+            ["real_doc_02_opencv_page", "1200x1600", "contour_otsu", "0.9964", "2.41 px", "0.12%"],
+            ["real_doc_03_hello_card", "500x561", "contour_canny", "1.0000", "0.00 px", "0.00%"],
+            ["real_doc_04_speech_ballot", "1200x1600", "contour_canny_closed", "0.7826", "126.70 px", "6.34%"],
+        ],
+        col_widths_cm=[4.9, 2.2, 3.6, 1.7, 2.1, 2.0],
+        aligns=[WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER],
+        font_size=9.2,
+        cell_pad_v=40,
+    )
+    _p(
+        doc,
+        "Đánh giá OCR theo engine trên toàn bộ 11 ảnh thật (chạy tự động không chỉnh tay):",
+        first_line_cm=0.8,
+        space_after=3,
+    )
+    _add_styled_table(
+        doc,
+        headers=["Engine", "Số ảnh", "Char Acc TB", "CER TB", "Word Acc TB", "WER TB", "TG TB"],
+        rows=[
+            ["auto (EasyOCR + VietOCR)", "11", "75.96%", "0.2404", "40.86%", "0.5914", "6.43 s"],
+            ["vietocr (vgg_transformer)", "11", "69.60%", "0.3040", "37.61%", "0.6239", "16.56 s"],
+            ["tesseract (vie+eng)", "11", "56.72%", "0.4397", "45.82%", "0.5691", "2.56 s"],
+        ],
+        col_widths_cm=[5.2, 1.5, 2.1, 1.8, 2.2, 1.8, 1.9],
+        aligns=[WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.CENTER],
+        font_size=9.2,
+        cell_pad_v=40,
+    )
+    _dash_item(doc, "Văn bản in rõ nét: Tesseract đạt độ chính xác ký tự 97.33% (văn bản tiếng Việt in) và 95.47% (trang sách OpenCV), thời gian nhanh nhất.", space_after=1.5, font_size=11.0, line_spacing=1.08)
+    _dash_item(doc, "Chữ viết tay tiếng Việt và chữ nghệ thuật: chế độ auto tự chuyển sang VietOCR đạt 70.18% ký tự (so với 13.01% của Tesseract); trên chữ nghệ thuật tiếng Anh VietOCR đạt 74.16% (Tesseract đạt 19.59%).", space_after=1.5, font_size=11.0, line_spacing=1.08)
+    _dash_item(doc, "Lỗi sai thực tế: ở ảnh real_doc_01_muo (IoU 0.8814) và real_doc_04_speech_ballot (IoU 0.7826), vùng gỗ sáng hoặc nền laptop nhiễu làm lệch góc trên-trái, ảnh hưởng trực tiếp tới kết quả OCR; người dùng có thể kéo chỉnh lại 4 góc trên Canvas để khắc phục.", space_after=1.5, font_size=11.0, line_spacing=1.08)
+
+    _h2(doc, "3. Kết quả đạt được")
     _dash_item(doc, "Ứng dụng chạy hoàn toàn cục bộ, bảo mật tài liệu cá nhân và có giao diện trực quan hiển thị từng bước tiền xử lý ảnh.", space_after=1.5, font_size=11.5, line_spacing=1.08)
     _dash_item(doc, "Vận dụng đầy đủ kiến thức Xử lý ảnh số từ Chương 1 đến Chương 7 (EXIF, histogram, CLAHE, lọc Bilateral/Gaussian, FFT 2D, CIE Lab, Gray World, hình thái học khử bóng đổ, ngưỡng thích nghi, Canny và HoughLinesP).", space_after=1.5, font_size=11.5, line_spacing=1.08)
     _dash_item(doc, "Hỗ trợ OCR đa engine tiếng Việt và tiếng Anh, đọc được cả văn bản in chuẩn, chữ màu lẫn chữ viết tay.", space_after=1.5, font_size=11.5, line_spacing=1.08)
     _dash_item(doc, "Xuất được PDF văn bản OCR nhúng font Unicode tiếng Việt (bôi đen, sao chép và tìm kiếm được) hoặc PDF hình ảnh chuẩn A4.", space_after=1.5, font_size=11.5, line_spacing=1.08)
     _dash_item(doc, "Triển khai linh hoạt qua start.bat 1-click trên Windows hoặc tệp độc lập DocScan_XLA.exe (~77 MB), dễ chia sẻ và chạy lại trên máy khác.", space_after=1.5, font_size=11.5, line_spacing=1.08)
 
-    _h2(doc, "3. Hạn chế và hướng phát triển")
+    _h2(doc, "4. Hạn chế và hướng phát triển")
     _dash_item(doc, "Quản lý phiên làm việc: Danh sách trang PAGES hiện lưu trong RAM nên khi tắt server, các trang chưa xuất PDF sẽ không còn (các tài liệu đã xuất vẫn lưu an toàn trong scanned_documents/). Hướng khắc phục là lưu tạm phiên làm việc xuống ổ đĩa.", space_after=1.5, font_size=11.5, line_spacing=1.08)
     _dash_item(doc, "Khác biệt bản đóng gói: Tệp DocScan_XLA.exe chỉ tích hợp Tesseract OCR để giữ dung lượng nhẹ (~77 MB), còn EasyOCR và VietOCR cần chạy từ môi trường Python. Có thể bổ sung tùy chọn tải mô hình theo yêu cầu ở lần chạy đầu.", space_after=1.5, font_size=11.5, line_spacing=1.08)
     _dash_item(doc, "Trải nghiệm tài liệu nhiều trang và trang cong: Trong tương lai nhóm dự kiến thêm kéo thả sắp xếp lại thứ tự trang trước khi xuất PDF và thử nghiệm mô hình phân đoạn nhẹ để làm phẳng tài liệu bị cong hoặc trùng màu nền.", space_after=1.5, font_size=11.5, line_spacing=1.08)

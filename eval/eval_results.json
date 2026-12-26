@@ -1,0 +1,1296 @@
+{
+  "generated_at": "2026-12-26 12:29:10",
+  "dataset_size": 11,
+  "detection_summary": {
+    "total": 4,
+    "detected_count": 4,
+    "detect_rate_pct": 100.0,
+    "mean_iou_all": 0.9151,
+    "mean_iou_detected": 0.9151,
+    "mean_err_px_detected": 45.66,
+    "mean_err_pct_diag_detected": 2.29
+  },
+  "detection_results": [
+    {
+      "id": "real_doc_01_muo",
+      "path": "eval/images/real_doc_01_muo.jpg",
+      "width": 1200,
+      "height": 1600,
+      "detected": true,
+      "method": "contour_otsu",
+      "area_ratio": 0.6373,
+      "gt_corners": [
+        [
+          205,
+          184
+        ],
+        [
+          964,
+          195
+        ],
+        [
+          1140,
+          1354
+        ],
+        [
+          60,
+          1372
+        ]
+      ],
+      "pred_corners": [
+        [
+          0.0,
+          129.8
+        ],
+        [
+          963.6,
+          195.6
+        ],
+        [
+          1139.6,
+          1354.7
+        ],
+        [
+          60.4,
+          1372.4
+        ]
+      ],
+      "elapsed_sec": 0.094,
+      "iou": 0.8814,
+      "mean_corner_err_px": 53.53,
+      "mean_corner_err_pct_diag": 2.68
+    },
+    {
+      "id": "real_doc_02_opencv_page",
+      "path": "eval/images/real_doc_02_opencv_page.jpg",
+      "width": 1200,
+      "height": 1600,
+      "detected": true,
+      "method": "contour_otsu",
+      "area_ratio": 0.5796,
+      "gt_corners": [
+        [
+          178,
+          165
+        ],
+        [
+          1054,
+          231
+        ],
+        [
+          1154,
+          1356
+        ],
+        [
+          197,
+          1458
+        ]
+      ],
+      "pred_corners": [
+        [
+          177.8,
+          156.4
+        ],
+        [
+          1054.2,
+          231.1
+        ],
+        [
+          1153.8,
+          1356.4
+        ],
+        [
+          197.3,
+          1457.8
+        ]
+      ],
+      "elapsed_sec": 0.059,
+      "iou": 0.9964,
+      "mean_corner_err_px": 2.41,
+      "mean_corner_err_pct_diag": 0.12
+    },
+    {
+      "id": "real_doc_03_hello_card",
+      "path": "eval/images/real_doc_03_hello_card.jpg",
+      "width": 500,
+      "height": 561,
+      "detected": true,
+      "method": "contour_canny",
+      "area_ratio": 0.2374,
+      "gt_corners": [
+        [
+          72,
+          237
+        ],
+        [
+          356,
+          115
+        ],
+        [
+          471,
+          262
+        ],
+        [
+          183,
+          438
+        ]
+      ],
+      "pred_corners": [
+        [
+          72.0,
+          237.0
+        ],
+        [
+          356.0,
+          115.0
+        ],
+        [
+          471.0,
+          262.0
+        ],
+        [
+          183.0,
+          438.0
+        ]
+      ],
+      "elapsed_sec": 0.05,
+      "iou": 1.0,
+      "mean_corner_err_px": 0.0,
+      "mean_corner_err_pct_diag": 0.0
+    },
+    {
+      "id": "real_doc_04_speech_ballot",
+      "path": "eval/images/real_doc_04_speech_ballot.jpg",
+      "width": 1200,
+      "height": 1600,
+      "detected": true,
+      "method": "contour_canny_closed",
+      "area_ratio": 0.8212,
+      "gt_corners": [
+        [
+          152,
+          161
+        ],
+        [
+          1010,
+          215
+        ],
+        [
+          1076,
+          1480
+        ],
+        [
+          41,
+          1524
+        ]
+      ],
+      "pred_corners": [
+        [
+          101.3,
+          0.0
+        ],
+        [
+          1198.2,
+          0.0
+        ],
+        [
+          1031.1,
+          1502.2
+        ],
+        [
+          40.9,
+          1521.8
+        ]
+      ],
+      "elapsed_sec": 0.074,
+      "iou": 0.7826,
+      "mean_corner_err_px": 126.7,
+      "mean_corner_err_pct_diag": 6.34
+    }
+  ],
+  "engine_summary": {
+    "auto": {
+      "count": 11,
+      "avg_cer": 0.2404,
+      "avg_wer": 0.5914,
+      "avg_char_acc_pct": 75.96,
+      "avg_word_acc_pct": 40.86,
+      "avg_elapsed_sec": 6.43
+    },
+    "vietocr": {
+      "count": 11,
+      "avg_cer": 0.304,
+      "avg_wer": 0.6239,
+      "avg_char_acc_pct": 69.6,
+      "avg_word_acc_pct": 37.61,
+      "avg_elapsed_sec": 16.56
+    },
+    "tesseract": {
+      "count": 11,
+      "avg_cer": 0.4397,
+      "avg_wer": 0.5691,
+      "avg_char_acc_pct": 56.72,
+      "avg_word_acc_pct": 45.82,
+      "avg_elapsed_sec": 2.56
+    }
+  },
+  "category_summary": {
+    "handwritten_en": {
+      "auto": {
+        "count": 2,
+        "avg_char_acc_pct": 79.84,
+        "avg_word_acc_pct": 40.68,
+        "avg_cer": 0.2015,
+        "avg_wer": 0.5932
+      },
+      "vietocr": {
+        "count": 2,
+        "avg_char_acc_pct": 70.78,
+        "avg_word_acc_pct": 57.5,
+        "avg_cer": 0.2922,
+        "avg_wer": 0.425
+      },
+      "tesseract": {
+        "count": 2,
+        "avg_char_acc_pct": 82.11,
+        "avg_word_acc_pct": 63.75,
+        "avg_cer": 0.1789,
+        "avg_wer": 0.3625
+      }
+    },
+    "handwritten_vi": {
+      "auto": {
+        "count": 2,
+        "avg_char_acc_pct": 70.18,
+        "avg_word_acc_pct": 34.45,
+        "avg_cer": 0.2983,
+        "avg_wer": 0.6555
+      },
+      "vietocr": {
+        "count": 2,
+        "avg_char_acc_pct": 70.18,
+        "avg_word_acc_pct": 34.45,
+        "avg_cer": 0.2983,
+        "avg_wer": 0.6555
+      },
+      "tesseract": {
+        "count": 2,
+        "avg_char_acc_pct": 13.01,
+        "avg_word_acc_pct": 0.0,
+        "avg_cer": 0.9078,
+        "avg_wer": 1.15
+      }
+    },
+    "printed_vi": {
+      "auto": {
+        "count": 1,
+        "avg_char_acc_pct": 92.54,
+        "avg_word_acc_pct": 71.33,
+        "avg_cer": 0.0746,
+        "avg_wer": 0.2867
+      },
+      "vietocr": {
+        "count": 1,
+        "avg_char_acc_pct": 84.6,
+        "avg_word_acc_pct": 70.25,
+        "avg_cer": 0.154,
+        "avg_wer": 0.2975
+      },
+      "tesseract": {
+        "count": 1,
+        "avg_char_acc_pct": 97.33,
+        "avg_word_acc_pct": 90.68,
+        "avg_cer": 0.0267,
+        "avg_wer": 0.0932
+      }
+    },
+    "real_photo_doc": {
+      "auto": {
+        "count": 4,
+        "avg_char_acc_pct": 80.54,
+        "avg_word_acc_pct": 44.47,
+        "avg_cer": 0.1946,
+        "avg_wer": 0.5553
+      },
+      "vietocr": {
+        "count": 4,
+        "avg_char_acc_pct": 62.7,
+        "avg_word_acc_pct": 31.55,
+        "avg_cer": 0.373,
+        "avg_wer": 0.6845
+      },
+      "tesseract": {
+        "count": 4,
+        "avg_char_acc_pct": 74.3,
+        "avg_word_acc_pct": 63.12,
+        "avg_cer": 0.257,
+        "avg_wer": 0.3688
+      }
+    },
+    "stylized_en": {
+      "auto": {
+        "count": 2,
+        "avg_char_acc_pct": 60.41,
+        "avg_word_acc_pct": 25.0,
+        "avg_cer": 0.3958,
+        "avg_wer": 0.75
+      },
+      "vietocr": {
+        "count": 2,
+        "avg_char_acc_pct": 74.16,
+        "avg_word_acc_pct": 16.66,
+        "avg_cer": 0.2583,
+        "avg_wer": 0.8334
+      },
+      "tesseract": {
+        "count": 2,
+        "avg_char_acc_pct": 19.59,
+        "avg_word_acc_pct": 16.66,
+        "avg_cer": 0.8041,
+        "avg_wer": 0.8334
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "real_doc_01_muo",
+      "path": "eval/images/real_doc_01_muo.jpg",
+      "category": "real_photo_doc",
+      "lang": "eng",
+      "source": "https://github.com/ColonelParrot/jscanify/blob/master/docs/images/test/test2.png",
+      "note": "Ảnh chụp tờ giấy in tiếng Anh trên mặt bàn gỗ, nghiêng phối cảnh nhẹ",
+      "width": 1200,
+      "height": 1600,
+      "expected_text": "About MUO\nFounded in 2007, MUO has grown into one of the largest online technology publications on the web. Our expertise in all things tech has resulted in millions of visitors every month and hundreds of thousands of fans on social media. We believe that technology is only as useful as the one who uses it. Our aim is to equip readers like you with the know-how to make the most of today's tech, explained in simple terms that anyone can understand. We also encourage readers to use tech in productive and meaningful ways.\nNot a tech expert yet? Every MUO article will bring you one step closer.\nTechnology, Simplified\nWe're tech enthusiasts on a mission to teach the world how to use and understand the tech in their lives. Phones, laptops, gadgets, apps, software, websites, services---if it can make your life better, we'll show you all the tips, tricks, and techniques you need to know to get the most out of what you have.",
+      "detection": {
+        "id": "real_doc_01_muo",
+        "path": "eval/images/real_doc_01_muo.jpg",
+        "width": 1200,
+        "height": 1600,
+        "detected": true,
+        "method": "contour_otsu",
+        "area_ratio": 0.6373,
+        "gt_corners": [
+          [
+            205,
+            184
+          ],
+          [
+            964,
+            195
+          ],
+          [
+            1140,
+            1354
+          ],
+          [
+            60,
+            1372
+          ]
+        ],
+        "pred_corners": [
+          [
+            0.0,
+            129.8
+          ],
+          [
+            963.6,
+            195.6
+          ],
+          [
+            1139.6,
+            1354.7
+          ],
+          [
+            60.4,
+            1372.4
+          ]
+        ],
+        "elapsed_sec": 0.094,
+        "iou": 0.8814,
+        "mean_corner_err_px": 53.53,
+        "mean_corner_err_pct_diag": 2.68
+      },
+      "ocr": {
+        "auto": {
+          "ok": true,
+          "used_engine": "easyocr",
+          "method": "easyocr(cpu)",
+          "confidence": 76.4,
+          "elapsed_sec": 16.35,
+          "predicted_text": "About MUO MUO has grown into one of Ihe largest online technology publications 0 of visitors every month and\nthe web Founded In 2007 , Our expertise in all things tech has resulted in millions soclal media We believe that technology is only as useful make the\nhundreds of thousands of (ans Or as the one who uses iL. Our aim is {0 equie explained in simple terms that anyone readers Iike you with the know-howeo can understand: We al80\nencourage readers t0 use tech In most of today's tech; productive and meaningful ways:\nNol a tech expert 'yet? Every MUO article will bring you one step closer:\nWere tech enthusiasts on a mission t0 teach the Technology Simplified world how to use and understand the tech services--if it can make\nin their Ilves Phones, laptops. gadgets, apps; software websites need to know t0 get\nyour Iife better; we\"Il show you all the tips, tricks, and techniques you\nthe most out of what you have:",
+          "ref_chars": 930,
+          "hyp_chars": 922,
+          "char_dist": 384,
+          "cer": 0.4129,
+          "char_acc_pct": 58.71,
+          "ref_words": 165,
+          "hyp_words": 165,
+          "word_dist": 97,
+          "wer": 0.5879,
+          "word_acc_pct": 41.21
+        },
+        "vietocr": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 65.6,
+          "elapsed_sec": 71.68,
+          "predicted_text": "About MUO con 1800 mang 1000 mm 1990\nFounded In 2007. MUT 1970 Hat Demigh Trang 1 - 19 - 1 - 1976.00 - 1 - 1 - 1970.00 - 1970.000 - 1996\nTrans chiến . 000.000000000001000010012000111 10000 10 thai modi modia Viên Hoàng Tranh Trong 10 thanh Trường Thời Trước Một Thời\nas the onewho uses itplair aim simple terms that anyone can\nmiscommon commonstration to constriment in stormicates\nNot a tech expert yetz Every MUO article will bring you one step closer..\nTechnology, Simplified a was nown and unessessess ma seen\nMICROPORT THE ACH OFFICATION 1996 - 1970 - 10 THE THE WORLD THE THEY 1000 AND UND UNDERSTAND THE MASTER THE MANICH THE MARTICAL A\nin trair Izes, Phones, laptoon, an dee tip. Troica, and techniques your\nthe most out of what you have.",
+          "ref_chars": 930,
+          "hyp_chars": 746,
+          "char_dist": 568,
+          "cer": 0.6108,
+          "char_acc_pct": 38.92,
+          "ref_words": 165,
+          "hyp_words": 137,
+          "word_dist": 130,
+          "wer": 0.7879,
+          "word_acc_pct": 21.21
+        },
+        "tesseract": {
+          "ok": true,
+          "used_engine": "tesseract",
+          "method": "gray_plain+psm11",
+          "confidence": 88.7,
+          "elapsed_sec": 3.8,
+          "predicted_text": "About MUO\nlechnology publications on\ns grown into\none of the largest online t\n{ visitors every mont\nlh and\nFounded in 2007, MUO ha:\nII things tech has resulted ii\nin millions of\nlogy is only as useful\nthe web. Our expertise in a\nial media. We believe thi\nat technol\nto make the\nhundreds of thousands\nof fans on soci:\nders like you with th\ne know-how\nas the one who uses it\nOur ai\nim is to equip rea\nderstand. We also\nJained in simple ter\nrms that anyone can un\nmost of today’s tech, exp!\ntech in productive and meaning!\nful ways.\nencourage readers to use\nNot a tech expert yet? Every MUO ai\nrticle will bring you one step closer,\nTechnology, Simplified\nw to use and und\nerstand the tech\nWe're tech enthusiasts on\na mission to teach the world hor\nbsites, services-—if it can make\nin their lives. Phones, laptops.\ngadgets, apps, software, wel\nII the tips, tricks, and techniques\nyou need to know to get\nyour life better, we'll show you a\nthe most out of what you have.",
+          "ref_chars": 930,
+          "hyp_chars": 966,
+          "char_dist": 449,
+          "cer": 0.4828,
+          "char_acc_pct": 51.72,
+          "ref_words": 165,
+          "hyp_words": 186,
+          "word_dist": 119,
+          "wer": 0.7212,
+          "word_acc_pct": 27.88
+        }
+      }
+    },
+    {
+      "id": "real_doc_02_opencv_page",
+      "path": "eval/images/real_doc_02_opencv_page.jpg",
+      "category": "real_photo_doc",
+      "lang": "eng",
+      "source": "https://github.com/helizaga/OpenCV-Document-Scanner/blob/master/images/page.jpg",
+      "note": "Ảnh chụp trang sách in kỹ thuật OpenCV trên mặt bàn gỗ, có bóng chuyển màu nhẹ và lỗ đục gáy",
+      "width": 1200,
+      "height": 1600,
+      "expected_text": "4.3 ACCESSING AND MANIPULATING PIXELS\nOn Line 14 we manipulate the top-left pixel in the image, which is located at coordinate (0,0) and set it to have a value of (0, 0, 255). If we were reading this pixel value in RGB format, we would have a value of 0 for red, 0 for green, and 255 for blue, thus making it a pure blue color.\nHowever, as I mentioned above, we need to take special care when working with OpenCV. Our pixels are actually stored in BGR format, not RGB format.\nWe actually read this pixel as 255 for red, 0 for green, and 0 for blue, making it a red color, not a blue color.\nAfter setting the top-left pixel to have a red color on Line 14, we then grab the pixel value and print it back to console on Lines 15 and 16, just to demonstrate that we have indeed successfully changed the color of the pixel.\nAccessing and setting a single pixel value is simple enough, but what if we wanted to use NumPy's array slicing capabilities to access larger rectangular portions of the image? The code below demonstrates how we can do this:\nListing 4.3: getting_and_setting.py\n17 corner = image[0:100, 0:100]\n18 cv2.imshow(\"Corner\", corner)\n19\n20 image[0:100, 0:100] = (0, 255, 0)\n21\n22 cv2.imshow(\"Updated\", image)\n23 cv2.waitKey(0)\nOn line 17 we grab a 100 x 100 pixel region of the image. In fact, this is the top-left corner of the image! In order to grab chunks of an image, NumPy expects we provide four\n22",
+      "detection": {
+        "id": "real_doc_02_opencv_page",
+        "path": "eval/images/real_doc_02_opencv_page.jpg",
+        "width": 1200,
+        "height": 1600,
+        "detected": true,
+        "method": "contour_otsu",
+        "area_ratio": 0.5796,
+        "gt_corners": [
+          [
+            178,
+            165
+          ],
+          [
+            1054,
+            231
+          ],
+          [
+            1154,
+            1356
+          ],
+          [
+            197,
+            1458
+          ]
+        ],
+        "pred_corners": [
+          [
+            177.8,
+            156.4
+          ],
+          [
+            1054.2,
+            231.1
+          ],
+          [
+            1153.8,
+            1356.4
+          ],
+          [
+            197.3,
+            1457.8
+          ]
+        ],
+        "elapsed_sec": 0.059,
+        "iou": 0.9964,
+        "mean_corner_err_px": 2.41,
+        "mean_corner_err_pct_diag": 0.12
+      },
+      "ocr": {
+        "auto": {
+          "ok": true,
+          "used_engine": "easyocr",
+          "method": "easyocr(cpu)",
+          "confidence": 81.2,
+          "elapsed_sec": 7.02,
+          "predicted_text": "43 ACCESSING AND MANIPULATING PIXELS\nOn Line 14 we manipulate the top-left pixel in the Im-\nage, which is located at coordinate (0,0) and set it to have reading this pixel value\nvalue of (0, 255) . If we were\nin RGB format, we would have value of for red, 0 for\ngreen, and 255 for blue, thus making it a pure blue color:\nHowever; as mentioned above_ we need to take special\ncare when working with OpenCV: Our pixels are actually\nstored in BGR format, not RGB format\nWe actually read this pixel as 255 for red, 0 for green,and\nfor blue, making it a red color; not a blue color:\nAfter setting the top-left. pixel to have red color on Line\n14, we then grab the pixel value and print it back to con-\nsole on Lines 15 and 16, just to demonstrate that we have\nindeed successfully changed the color of the pixel:\nAccessing and setting a single pixel value is simple enough,\nbut what if we wanted to use NumPy's array slicing capa-\nbilities to access larger rectangular portions of the image?\nThe code below demonstrates how we can do this:\nListing 4 3: gelting_ad_setting Py\ncorner icage [0:100 0:100]\ncv2.iDshovi Corucee corner)\nieage [0: 100. 0:100] 255\ncv2.iEshoxi 'Updated\" = inag0)\nCv2.Qaitkey(0)\nOn line 17 we grab a 100 x 100 )pixel region of the image:\nIn fact, this is the top-left corner of the imagel In order to\ngrab chunks of an image, NumPy expects we provide four",
+          "ref_chars": 1414,
+          "hyp_chars": 1371,
+          "char_dist": 145,
+          "cer": 0.1025,
+          "char_acc_pct": 89.75,
+          "ref_words": 262,
+          "hyp_words": 254,
+          "word_dist": 58,
+          "wer": 0.2214,
+          "word_acc_pct": 77.86
+        },
+        "vietocr": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 89.1,
+          "elapsed_sec": 23.91,
+          "predicted_text": "43 accessing and manifulating pixels\nOn Line 14 we manipulate the top-left pixel in the im\n036100000039\na VRGB normat, we would have a value of o for red, 0 for\n255 for blue, thus making it a pure blue color\nHowever, as I mentioned above, we need to take stall\ncare when working with OpenCV.Our pixels are actually\nstored in BGR format, not RGB format.\nWe actually read this pixel as 255 for red, o for green, and\n0 for blue, making it a red color, not a blue color\nAfter setting the top-left pixel to have a red color on Line\n14, we then grab the pixel value and print it back to con\nsole on Lines 15 and 16, just to demonstrate that we have\nindeed successfully changed the color of the pixel.\nAccessing and setting a single pixel value is simple enough,\nbut what if we wanted to use Numpy's array slicing capa\nbilities to access larger rectangular portions of the image?\nThe code below demonstrates how we can do this:\nListing 43 getting and setting py\ncorner - image [0:100, 0: 100]\n18 cv2.imshow (\"Corner\", corner)\n10:100, 0:100] - (0, 255, 0)\ncv2.imshow (\"Updated\", image)\ncv2.waitkey(0)\nOn line 17 we grab a 100 x 100 pixel region of the image.\nIn fact, this is the top-left corner of the imagel In order to\nchunks of an image, NumPy expects we provide four\n22",
+          "ref_chars": 1414,
+          "hyp_chars": 1266,
+          "char_dist": 181,
+          "cer": 0.128,
+          "char_acc_pct": 87.2,
+          "ref_words": 262,
+          "hyp_words": 238,
+          "word_dist": 64,
+          "wer": 0.2443,
+          "word_acc_pct": 75.57
+        },
+        "tesseract": {
+          "ok": true,
+          "used_engine": "tesseract",
+          "method": "gray_plain+psm11",
+          "confidence": 91.4,
+          "elapsed_sec": 3.73,
+          "predicted_text": "4.3. ACCESSING AND MANIPULATING PIXELS\nOn Line 14 we manipulate the top-left pixel in the im-\nage, which is located at coordinate (0,0) and set it to have\na value of (0, 0, 255). If we were reading this pixel value\nin RGB format, we would have a value of 0 for red, 0 for\ngreen, and 255 for blue, thus making it a pure blue color.\nHowever, as I mentioned above, we need to take special\ncare when working with OpenCV. Our pixels are actually\nstored in BGR format, not RGB format.\nWe actually read this pixel as 255 for red, 0 for green, and\n0 for blue, making it a red color, not a blue color.\nAfter setting the top-left pixel to have a red color on Line\n14, we then grab the pixel value and print it back to con-\nsole on Lines 15 and 16, just to demonstrate that we have\nindeed successfully changed the color of the pixel.\n‘Accessing and setting a single pixel value is simple enough,\nbut what if we wanted to use NumPy’s array slicing capa-\nbilities to access larger rectangular portions of the image?\nThe code below demonstrates how we can do this:\nListi\nting.\nsetting\nDy\n”\ncorns\n= image\n0:100)\nev2. inshow(\"Corae:\ncorner)\nzo image[0:100, 0:100] = (0, 255, 0)\na\ncv2.imshou(\"Updated\", image)\na\nev2. waitkey (0)\nOn line 17 we grab a 100 x 100 pixel region of the image.\nIn fact, this is the top-left corner of the image! In order to\ngrab chunks of an image, NumPy expects we provide four\n22",
+          "ref_chars": 1414,
+          "hyp_chars": 1390,
+          "char_dist": 64,
+          "cer": 0.0453,
+          "char_acc_pct": 95.47,
+          "ref_words": 262,
+          "hyp_words": 266,
+          "word_dist": 28,
+          "wer": 0.1069,
+          "word_acc_pct": 89.31
+        }
+      }
+    },
+    {
+      "id": "real_doc_03_hello_card",
+      "path": "eval/images/real_doc_03_hello_card.jpg",
+      "category": "real_photo_doc",
+      "lang": "eng",
+      "source": "https://github.com/joellijo32/Document-Scanner-using-OpenCV/blob/main/assets/1.jpg",
+      "note": "Ảnh chụp thẻ giấy viết tay nghiêng phối cảnh mạnh trên nền tối",
+      "width": 500,
+      "height": 561,
+      "expected_text": "Hello!",
+      "detection": {
+        "id": "real_doc_03_hello_card",
+        "path": "eval/images/real_doc_03_hello_card.jpg",
+        "width": 500,
+        "height": 561,
+        "detected": true,
+        "method": "contour_canny",
+        "area_ratio": 0.2374,
+        "gt_corners": [
+          [
+            72,
+            237
+          ],
+          [
+            356,
+            115
+          ],
+          [
+            471,
+            262
+          ],
+          [
+            183,
+            438
+          ]
+        ],
+        "pred_corners": [
+          [
+            72.0,
+            237.0
+          ],
+          [
+            356.0,
+            115.0
+          ],
+          [
+            471.0,
+            262.0
+          ],
+          [
+            183.0,
+            438.0
+          ]
+        ],
+        "elapsed_sec": 0.05,
+        "iou": 1.0,
+        "mean_corner_err_px": 0.0,
+        "mean_corner_err_pct_diag": 0.0
+      },
+      "ocr": {
+        "auto": {
+          "ok": true,
+          "used_engine": "easyocr",
+          "method": "easyocr(cpu)",
+          "confidence": 77.2,
+          "elapsed_sec": 1.66,
+          "predicted_text": "Hellol",
+          "ref_chars": 6,
+          "hyp_chars": 6,
+          "char_dist": 1,
+          "cer": 0.1667,
+          "char_acc_pct": 83.33,
+          "ref_words": 1,
+          "hyp_words": 1,
+          "word_dist": 1,
+          "wer": 1.0,
+          "word_acc_pct": 0.0
+        },
+        "vietocr": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 92.9,
+          "elapsed_sec": 3.18,
+          "predicted_text": "Hello",
+          "ref_chars": 6,
+          "hyp_chars": 5,
+          "char_dist": 1,
+          "cer": 0.1667,
+          "char_acc_pct": 83.33,
+          "ref_words": 1,
+          "hyp_words": 1,
+          "word_dist": 1,
+          "wer": 1.0,
+          "word_acc_pct": 0.0
+        },
+        "tesseract": {
+          "ok": true,
+          "used_engine": "tesseract",
+          "method": "gray_plain+psm11",
+          "confidence": 94.0,
+          "elapsed_sec": 1.0,
+          "predicted_text": "Hello!",
+          "ref_chars": 6,
+          "hyp_chars": 6,
+          "char_dist": 0,
+          "cer": 0.0,
+          "char_acc_pct": 100.0,
+          "ref_words": 1,
+          "hyp_words": 1,
+          "word_dist": 0,
+          "wer": 0.0,
+          "word_acc_pct": 100.0
+        }
+      }
+    },
+    {
+      "id": "real_doc_04_speech_ballot",
+      "path": "eval/images/real_doc_04_speech_ballot.jpg",
+      "category": "real_photo_doc",
+      "lang": "eng",
+      "source": "https://github.com/joellijo32/Document-Scanner-using-OpenCV/blob/main/assets/2.jpg",
+      "note": "Ảnh chụp biểu mẫu in đặt trên laptop nền nhiễu phức tạp (kiểm thử biên tài liệu)",
+      "width": 1200,
+      "height": 1600,
+      "expected_text": "Speech & Debate Assosiation\nSPEECH BALLOT\nJudge Name\nJudge # Contestant # Score Rank\nPiece Name\nComments",
+      "detection": {
+        "id": "real_doc_04_speech_ballot",
+        "path": "eval/images/real_doc_04_speech_ballot.jpg",
+        "width": 1200,
+        "height": 1600,
+        "detected": true,
+        "method": "contour_canny_closed",
+        "area_ratio": 0.8212,
+        "gt_corners": [
+          [
+            152,
+            161
+          ],
+          [
+            1010,
+            215
+          ],
+          [
+            1076,
+            1480
+          ],
+          [
+            41,
+            1524
+          ]
+        ],
+        "pred_corners": [
+          [
+            101.3,
+            0.0
+          ],
+          [
+            1198.2,
+            0.0
+          ],
+          [
+            1031.1,
+            1502.2
+          ],
+          [
+            40.9,
+            1521.8
+          ]
+        ],
+        "elapsed_sec": 0.074,
+        "iou": 0.7826,
+        "mean_corner_err_px": 126.7,
+        "mean_corner_err_pct_diag": 6.34
+      },
+      "ocr": {
+        "auto": {
+          "ok": true,
+          "used_engine": "easyocr",
+          "method": "easyocr(cpu)",
+          "confidence": 81.2,
+          "elapsed_sec": 5.41,
+          "predicted_text": "1\n5 p e @ € h & Debate Assosiation\nSPEECH BALLOT\nJudge Name\nJudge # Contestant #\nScore Rank\nPiece Name\nComments",
+          "ref_chars": 104,
+          "hyp_chars": 111,
+          "char_dist": 10,
+          "cer": 0.0962,
+          "char_acc_pct": 90.38,
+          "ref_words": 17,
+          "hyp_words": 23,
+          "word_dist": 7,
+          "wer": 0.4118,
+          "word_acc_pct": 58.82
+        },
+        "vietocr": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 84.9,
+          "elapsed_sec": 11.36,
+          "predicted_text": "SPEECHBALLOT\nName\n44\nRank\nPiece Name\nComments",
+          "ref_chars": 104,
+          "hyp_chars": 45,
+          "char_dist": 61,
+          "cer": 0.5865,
+          "char_acc_pct": 41.35,
+          "ref_words": 17,
+          "hyp_words": 7,
+          "word_dist": 12,
+          "wer": 0.7059,
+          "word_acc_pct": 29.41
+        },
+        "tesseract": {
+          "ok": true,
+          "used_engine": "tesseract",
+          "method": "gray_clahe+psm3",
+          "confidence": 83.8,
+          "elapsed_sec": 2.76,
+          "predicted_text": "ation\nSPEECH BALLOT\nSpeech & Debate Assosi\nJudge Name\nao Store\n— Contestant # —\nPiece Name\nComments",
+          "ref_chars": 104,
+          "hyp_chars": 99,
+          "char_dist": 52,
+          "cer": 0.5,
+          "char_acc_pct": 50.0,
+          "ref_words": 17,
+          "hyp_words": 18,
+          "word_dist": 11,
+          "wer": 0.6471,
+          "word_acc_pct": 35.29
+        }
+      }
+    },
+    {
+      "id": "sample_printed_vi",
+      "path": "Mẫu ảnh thử/dinh-dang-van-ban-la-gi-2.jpg",
+      "category": "printed_vi",
+      "lang": "vie",
+      "source": "local: Mẫu ảnh thử/dinh-dang-van-ban-la-gi-2.jpg",
+      "note": "Văn bản tiếng Việt in nhiều đoạn kèm tiêu đề font nghệ thuật nghiêng",
+      "width": 750,
+      "height": 465,
+      "expected_text": "Cảnh đẹp quê hương\nVịnh Hạ Long\nCác đảo trên Vịnh Hạ Long chủ yếu là đảo đá vôi được hình thành cách đây trên 500 triệu năm. Ẩn giấu trong những hòn đảo đá là hệ thống hang động vô cùng phong phú với măng, nhũ đá có quy mô, hình dáng, màu sắc đa dạng, huyền ảo... Một số hang động còn chứa đựng các dấu tích của người Tiền sử Hạ Long là điểm hấp dẫn khách tham quan như : Đầu Gỗ, Bồ Nâu, Sửng Sốt, Soi Nhụ, Thiên Long, Mê Cung, Tam Cung,....\nĐộng Phong Nha\nGiấu mình trong núi đá vôi, nằm trong khu rừng nguyên sinh Kẻ Bàng, được che chở bởi những cánh rừng nhiệt đới, động Phong Nha có một hệ thống hang động thật lộng lẫy với con sông ngầm được xác định là dài nhất thế giới. Động Phong Nha được đánh giá là động vào loại dài và đẹp nhất không chỉ trong khu vực mà còn trên thế giới, Phong Nha đã được UNESCO công nhận là Di sản thiên nhiên thế giới.\nĐà lạt\nTừ đồng bằng du khách đi bằng hai ngả đường bộ đến Đà Lạt sẽ cảm thấy như leo theo một \"chiếc thang\" lên trời xanh và sẽ cảm nhận nét độc đáo của thiên nhiên. Khi bước vào thành phố, du khách sẽ thấy ngay những dãy đồi tròn, dốc thoải lượn sóng nhấp nhô, chung quanh được bao phủ bởi các dãy núi cao hùng vĩ, hướng Bắc có dãy núi Lang Biang 5 đỉnh màu xanh thẳm, đỉnh cao nhất 2.165m như một đặc trưng của Đà Lạt.",
+      "detection": null,
+      "ocr": {
+        "auto": {
+          "ok": true,
+          "used_engine": "easyocr",
+          "method": "easyocr(cpu)",
+          "confidence": 65.4,
+          "elapsed_sec": 8.02,
+          "predicted_text": "Cánh đẹp quê hương\n'ịnh MXạ {on9\nCác đảo trên Vịnh Hạ Long chủ yếu là đảo đá vôi đưgc hình thành cách\nđây trên 500 triệu năm. Án giấu trong những hòn đảo đá là hệ thâng hang\nđông vô cùng phong phú với rnăng nhú đá có quy mô, hinh dáng, màu\nsẳc đa dạng , huyền ảo Mật số hang động còn chứa đựng các dẫu tích\ncủa ngưùi Tiển sử Ha Long là điếm hấp dẩn khách tham quan như Đầu\nG8, Bẫ Nâu, Sửng Sất, Soi Nhụ, Thiên Long, Mê Cung. Tam Cung,\n4ậ\"g 3Ph6\"9 Iha\nGiấu minh trong núi đá vôi , nằrn trong khu rừng nguyên sinh Kẻ Bảng, đưoc che chủ\nbủi nhứng cánh rừng nhiệt đới, đậng Phong Nha cú một hệ thông hang đậng thật\nIậng lẩy vúi con sâng ngẩm được xác định là dài nhất thế giới. Động Phong Nha\ndược đánh giá là động vằo loại dài và đẹp nhất không chỉ trong khu vực mà còn trên\nthế giới , Phong Nha đắ được UNESCO công nhận là Di sản thiên nhiên thẽ giới .\n4à lal\nTừ đồng bằng du khách đi bằng hai ngá đường bậ đến Đà Lạt sÉ cảm thấy\nnhu Ieo theo mật \"chiếc thang\" lên trời xanh và sé cảm nhận nét độc đáo\ncủa thiên nhiên_ Khi bưúc vào thành phấ, du khách sé thấy ngay nhứng dây\nđồi tròn, dóc thoải Iưon sóng nhấp nhô, chung quanh đưoc bao phủ bởi các\ndấy núi cao hùng ví, hưúng Bắc có dãy núi Lang Biang 5 đỉnh ràu xanh\nthẳm, đỉnh cao nhất 2.165m như mật đặc trưng của Đà Lạt.",
+          "ref_chars": 1273,
+          "hyp_chars": 1271,
+          "char_dist": 95,
+          "cer": 0.0746,
+          "char_acc_pct": 92.54,
+          "ref_words": 279,
+          "hyp_words": 282,
+          "word_dist": 80,
+          "wer": 0.2867,
+          "word_acc_pct": 71.33
+        },
+        "vietocr": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 87.6,
+          "elapsed_sec": 23.38,
+          "predicted_text": "Cảnh đẹp quê hương\nVịnh\nCác đảo trên Vinh Hạ Lọng chủ yếu là đảo đá vôi được hình thành cách\nđây trên 500 triệu nam An giầu trong nhưng môn đảo đã là hệ thống nang\n\"TRONG THỊ THỊ THỊ THỊ THUYỀN THỊ THỊ THUYỀN THỊ THUYỀN THỊ THỊ THẤT THỊ THUYỀN THUYỀN THỊ THUYỀN THUYỀN THUYÊN THỊ THUYÊN THỊ TH\nsắc ưa đạng, huyền ào. Một số hàng động còn chứa dụng các đầu tích\ncủa người tiên sư hại Long là điểm háp dẫn khách tham quan như - Đầu\nGồ, Bỗ Nàu, Sứng Sốt, Soi Nhụ, Thiên Long, Mê Cung, Tam\nNha\nGiáu mình trong núi đá vôi, nằm trong khu rừng nguyên sinh kẻ Bàng, được che chở\nbởi những cánh rừng miệt đơi, động phong nhà có một hệ thống nang động thật\nLấy với con sông ngắm được xác định là dài nhất thế giới. Động Phong Nhà\nđược đánh giả là động vào loại dài và đẹp nhất không chỉ trong khu vực mà còn trên\nthế giới, Phong Nha đã được UNESCO công nhận là Di sản thiên nhiên thế giới.\nĐà lạt\nTừ đồng bằng du khách đi bằng hai ngã đường bộ đến Đà Lạt sẽ cảm thấy\nnhư leo theo một \"chiếc thang\" lên trời xanh và sẽ cảm nhận nét độc đảo\ncủa thiên nhiên khi bước vào thành phố du khách sẽ thấy ngay những dây\nđối tròn đốc thoài lượn sông nhấp nhô, chung quanh được bảo phủ bởi các\nđây núi cao hùng vì, hưởng Bắc có dây núi Làng Biang 5 đình màu xanh\nthẩm, đỉnh cao nhất 2.165m như một đặc trưng của Đà Lật",
+          "ref_chars": 1273,
+          "hyp_chars": 1296,
+          "char_dist": 196,
+          "cer": 0.154,
+          "char_acc_pct": 84.6,
+          "ref_words": 279,
+          "hyp_words": 283,
+          "word_dist": 83,
+          "wer": 0.2975,
+          "word_acc_pct": 70.25
+        },
+        "tesseract": {
+          "ok": true,
+          "used_engine": "tesseract",
+          "method": "gray_otsu+psm3",
+          "confidence": 90.2,
+          "elapsed_sec": 4.59,
+          "predicted_text": "Cảnh đẹp quê hương\nVịn( .Xa (ong\nCác đảo trên Vịnh Hạ Long chủ yếu là đảo đá vôi được hình thành cách\nđây trên 500 triệu năm. Ăn giấu trong những hòn đảo đá là hệ thống hang\nđộng vô cùng phong phú với măng, nhũ đá có quy mô, hình dáng, màu\nsắc đa dạng, huyền ảo... Một số hang động còn chứa đựng các dấu tích\ncủa người Tiền sử Hạ Long, là điểm hắp dẫn khách tham quan như : Đầu\nGỗ, Bỗ Nâu, Sửng Sốt, Soi Nhụ, Thiền Long, Mê Cung, Tam Cung,....\ntáng Mong - la\nGiầu mình trong núi đá vôi, năm trang khu rừng nguyên sinh Kẻ Bảng, được che chử\nbởi những cánh rừng nhiệt đới, động Phong Nha có một hệ thống hang động thật\nlộng lẫy với con sông ngầm được xác định là dài nhất thế giới. Động Phong Nha\nđược đánh giá là động vào loại dài và đẹp nhất không chỉ trong khu vực mà còn trên\nthế giới, Phong Nha đâ được UNESCO công nhận là Di sẵn thiên nhiên thế giới.\nHà\nTừ đồng bằng du khách đi bằng hai ngã đường bộ đến Đà Lạt sẽ cảm thấy\nnhư leo theo một \"chiếc thang\" lên trời xanh và sẽ cảm nhận nét độc đáo\ncủa thiên nhiên. Khi bước vào thành phố, dụ khách sẽ thầy ngay những dãy\nđôi tròn, dốc thoải lượn sóng nhấp nhô, chung quanh được bao phủ bởi các\ndãy núi ca hùng vĩ, hướng Bắc có dãy núi Lang Biang 5 đỉnh màu xanh\nthẳm, đỉnh cao nhất 2.165m như một đặc trưng của Đà Lạt.",
+          "ref_chars": 1273,
+          "hyp_chars": 1270,
+          "char_dist": 34,
+          "cer": 0.0267,
+          "char_acc_pct": 97.33,
+          "ref_words": 279,
+          "hyp_words": 279,
+          "word_dist": 26,
+          "wer": 0.0932,
+          "word_acc_pct": 90.68
+        }
+      }
+    },
+    {
+      "id": "sample_handwritten_vi_01",
+      "path": "Mẫu ảnh thử/lop-hoc-luyen-viet-chu-dep-o-ha-noi-06.webp",
+      "category": "handwritten_vi",
+      "lang": "vie",
+      "source": "local: Mẫu ảnh thử/lop-hoc-luyen-viet-chu-dep-o-ha-noi-06.webp",
+      "note": "Chữ viết tay luyện chữ đẹp tiếng Việt trên giấy ô ly, có watermark góc trái trên",
+      "width": 600,
+      "height": 450,
+      "expected_text": "Chữ đẹp\nChữ đẹp nào phải hoa tay\nTa chăm luyện tập hằng ngày đâu quên\nGắng công ra sức chí bền\nGian nan rèn luyện mới nên con người.",
+      "detection": null,
+      "ocr": {
+        "auto": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 79.7,
+          "elapsed_sec": 8.26,
+          "predicted_text": "Marchic\nChủ đẹp năn phải hóa\nCa chăm luyên tập hàng ngay đầu\nGiảng công ra sác chỉ hòa\nGian nam rin huyền mới nin com người",
+          "ref_chars": 132,
+          "hyp_chars": 123,
+          "char_dist": 39,
+          "cer": 0.2955,
+          "char_acc_pct": 70.45,
+          "ref_words": 30,
+          "hyp_words": 27,
+          "word_dist": 22,
+          "wer": 0.7333,
+          "word_acc_pct": 26.67
+        },
+        "vietocr": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 79.7,
+          "elapsed_sec": 5.7,
+          "predicted_text": "Marchic\nChủ đẹp năn phải hóa\nCa chăm luyên tập hàng ngay đầu\nGiảng công ra sác chỉ hòa\nGian nam rin huyền mới nin com người",
+          "ref_chars": 132,
+          "hyp_chars": 123,
+          "char_dist": 39,
+          "cer": 0.2955,
+          "char_acc_pct": 70.45,
+          "ref_words": 30,
+          "hyp_words": 27,
+          "word_dist": 22,
+          "wer": 0.7333,
+          "word_acc_pct": 26.67
+        },
+        "tesseract": {
+          "ok": true,
+          "used_engine": "tesseract",
+          "method": "gray_plain+psm11",
+          "confidence": 37.5,
+          "elapsed_sec": 2.33,
+          "predicted_text": "—\nX-\nZ——\nỹ\nJS:\n—\n`\n—\nG2\n\\27\n⁄/\n1Gƒ†1\n4Q ƒ14 Lá\nA90\ntự\nVXì\nC7117?!\nC71\nrL({/7tq\n47/2/02\n“,/2\nŒœ\nC⁄77\n“2\nÝ⁄1L Q\n#452 “72\nUy TL\n{121L d7. 221\nltitftibiB\nƠi\ný\nBHUEPHETHìPHitDi",
+          "ref_chars": 132,
+          "hyp_chars": 171,
+          "char_dist": 142,
+          "cer": 1.0758,
+          "char_acc_pct": 0.0,
+          "ref_words": 30,
+          "hyp_words": 39,
+          "word_dist": 39,
+          "wer": 1.3,
+          "word_acc_pct": 0.0
+        }
+      }
+    },
+    {
+      "id": "sample_handwritten_vi_02",
+      "path": "Mẫu ảnh thử/maxresdefault.jpg",
+      "category": "handwritten_vi",
+      "lang": "vie",
+      "source": "local: Mẫu ảnh thử/maxresdefault.jpg",
+      "note": "Chữ viết tay mực xanh tiếng Việt trên vở ô ly, có cây bút ở lề trái",
+      "width": 1280,
+      "height": 720,
+      "expected_text": "Nếu bạn không thể sáng tạo thì hãy thử bắt chước theo người khác, tìm ra điểm khác biệt, điểm giống và khác, điểm tốt và xấu để kết hợp với những gì bạn đã có, từ đó tạo ra sản phẩm của riêng bạn.",
+      "detection": null,
+      "ocr": {
+        "auto": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 83.3,
+          "elapsed_sec": 11.07,
+          "predicted_text": "Mới bạn không thế\nkhi hây thủ bất chước theo\nkhác đim m điểm khác\nhiệt điển giống va khác điểm\nđốt và xâu để kết hợp với\ngì bạn đã c đi đó\nma sơn phẩm của niềng",
+          "ref_chars": 196,
+          "hyp_chars": 160,
+          "char_dist": 59,
+          "cer": 0.301,
+          "char_acc_pct": 69.9,
+          "ref_words": 45,
+          "hyp_words": 39,
+          "word_dist": 26,
+          "wer": 0.5778,
+          "word_acc_pct": 42.22
+        },
+        "vietocr": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 83.3,
+          "elapsed_sec": 7.71,
+          "predicted_text": "Mới bạn không thế\nkhi hây thủ bất chước theo\nkhác đim m điểm khác\nhiệt điển giống va khác điểm\nđốt và xâu để kết hợp với\ngì bạn đã c đi đó\nma sơn phẩm của niềng",
+          "ref_chars": 196,
+          "hyp_chars": 160,
+          "char_dist": 59,
+          "cer": 0.301,
+          "char_acc_pct": 69.9,
+          "ref_words": 45,
+          "hyp_words": 39,
+          "word_dist": 26,
+          "wer": 0.5778,
+          "word_acc_pct": 42.22
+        },
+        "tesseract": {
+          "ok": true,
+          "used_engine": "tesseract",
+          "method": "gray_plain+psm11",
+          "confidence": 36.3,
+          "elapsed_sec": 1.61,
+          "predicted_text": "0l\ntT|EPI\n_Adh đạo\n1i lãi thủ\nchu4É |-thep\n“thác\n“biết\ne-\n/ / + n7\n'UGđÈ\nnhưng dị -DqL dữ\n4# đỗ ao\n/Lũ\n.À(MI\nIñ\ngiấm di",
+          "ref_chars": 196,
+          "hyp_chars": 119,
+          "char_dist": 145,
+          "cer": 0.7398,
+          "char_acc_pct": 26.02,
+          "ref_words": 45,
+          "hyp_words": 29,
+          "word_dist": 45,
+          "wer": 1.0,
+          "word_acc_pct": 0.0
+        }
+      }
+    },
+    {
+      "id": "sample_handwritten_en_01",
+      "path": "Mẫu ảnh thử/images (2).jpg",
+      "category": "handwritten_en",
+      "lang": "eng",
+      "source": "local: Mẫu ảnh thử/images (2).jpg",
+      "note": "Chữ viết tay tiếng Anh trên giấy kẻ ngang, lề phải hơi bị cắt chữ",
+      "width": 387,
+      "height": 516,
+      "expected_text": "POWER OF POSITIVE THINKING\nPositive thinking plays an important role in our life. It helps us stay hopeful, confident, and motivated even during difficult situations. A positive mind looks for solutions instead of focusing on problems. When we think positively, we develop self-belief and courage. Positive thinking reduces stress and helps us face challenges calmly. It improves mental health and brings peace of mind. Positive thinking helps us perform better in studies, work, and daily activities. It encourages us to keep trying even after failure. People with a positive attitude inspire others and create a healthy environment around them. Life is not always easy, but our attitude decides how we deal with situations. Positive thinking does not mean ignoring problems; it means believing that we can overcome them.\nIn conclusion, the power of positive thinking can change our life. By developing a positive mindset, we can achieve success, happiness, and inner strength.",
+      "detection": null,
+      "ocr": {
+        "auto": {
+          "ok": true,
+          "used_engine": "easyocr",
+          "method": "easyocr(cpu)",
+          "confidence": 70.6,
+          "elapsed_sec": 4.45,
+          "predicted_text": "POWER OF POSITIVE THINKING\nPositive thinking plays an important sole in owt lile:\nIt helps us stay 'hopelul , confident, and motivated\neven during; difficult situations. A positive mind\nlooks kor Solutioms instead % tocusing n pwblems.\nWhen we think positively, we develop sel} - belie} and\ncoutage . Positive thinking neduces stsess and helbs\nus lace challenges calmly It imbtoves mental\nhealth and bings peace % mind . Positive thinking\nhelps us pexform better in studies, work, and daily\nactivities It encolnages us to keeb buying even aftex\nkailune . People with a positive attitude 'insbire\nethens and Cteate a healthd envitonment atound\nthem _ Lile is not alusays easy but oui attitude\ndecides how we deal with situations. Positive thinking _\ndoes not mean ignoring pnoblems; it means believin\nthat we can ovencome them\nIn conclusion _ the powet % positive thinking can\nchange oll lile. By developing a positive mindset;, we\ncan achieve Buccess , habpiness , and innen stength_",
+          "ref_chars": 978,
+          "hyp_chars": 983,
+          "char_dist": 82,
+          "cer": 0.0838,
+          "char_acc_pct": 91.62,
+          "ref_words": 152,
+          "hyp_words": 163,
+          "word_dist": 65,
+          "wer": 0.4276,
+          "word_acc_pct": 57.24
+        },
+        "vietocr": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 91.4,
+          "elapsed_sec": 15.24,
+          "predicted_text": "Power of Positive Thinking\nPositive thinking plays an important role in our life\nIt helps us stay hopeful, confident, and motivated\neven during difficult situations A positive mind\nlooks gor solutions instead of jocusing on problems\nwhen we thinh positively, we develop sely-belief and\ncourage. Positive thinking reduces stress and helps\nus jace challenges caimly it improves mental\nhealth and brings peace of mund Positive\nus perform better in studies, work, and daily\nactivities. It encourages us to keep bying even after\nfailure People with a positive attitude inspire\nothers and create a healthy environment around\nthem. Life is not always easy, but our attitude\ndecides how we deal with situations. Positive time\nabes not mean ignoring problems, it means belienny\nthat we can overcome them.\nIn conclusion, the power of positive thinking can\nChange, own life By developing a positive mindset, we\ncan achieve success, happiness, and inner strength.",
+          "ref_chars": 978,
+          "hyp_chars": 951,
+          "char_dist": 46,
+          "cer": 0.047,
+          "char_acc_pct": 95.3,
+          "ref_words": 152,
+          "hyp_words": 150,
+          "word_dist": 21,
+          "wer": 0.1382,
+          "word_acc_pct": 86.18
+        },
+        "tesseract": {
+          "ok": true,
+          "used_engine": "tesseract",
+          "method": "gray_otsu+psm3",
+          "confidence": 84.1,
+          "elapsed_sec": 2.85,
+          "predicted_text": "POWER OF POSITIVE THINKING\neven during ifficult situations. A positive mind\nlooks for solutions instead of focusing on problems.\nWhen we think positively, we develop self - belief and\n. Positive thinking reduces stress and helps\nus face challenges calmly. It improves mental\nhealth and brings peace of mind. Positive thinking\nhelps us perform better in studies, work, and daily\nactivities. It e us to ing even\nfailure. People \"oith 2 positive “hitude tnapoe\nothers and create a healthy envixonment around\nthem. Life is not always easy, but our attitude\ndecides how we deal with situations. Positive thinking\ndoes not mean dgnoring problems; it means believin\nthat we can overcome them.\nIn conclusion, the power of positive thinking can\nchange our dife. By developing @ positive mindset, we\ncan achieve success, happiness, and inner sbuength.",
+          "ref_chars": 978,
+          "hyp_chars": 841,
+          "char_dist": 156,
+          "cer": 0.1595,
+          "char_acc_pct": 84.05,
+          "ref_words": 152,
+          "hyp_words": 135,
+          "word_dist": 36,
+          "wer": 0.2368,
+          "word_acc_pct": 76.32
+        }
+      }
+    },
+    {
+      "id": "sample_handwritten_en_02",
+      "path": "Mẫu ảnh thử/images (3).jpg",
+      "category": "handwritten_en",
+      "lang": "eng",
+      "source": "local: Mẫu ảnh thử/images (3).jpg",
+      "note": "Chữ viết tay mực xanh tiếng Anh trên giấy kẻ ngang nhiều đoạn",
+      "width": 387,
+      "height": 516,
+      "expected_text": "IMPORTANCE OF ENGLISH\nEnglish is one of the most important languages in the world. It is a global language used for communication, education, business, and technology. Learning English helps people connect with others from different countries and cultures.\nEnglish plays a vital role in education. Many books, research papers, and online resources are available in English. Students who know English can access better learning opportunities and gain more knowledge. It also helps in improving reading, writing, and speaking skills.\nIn today's world, English is essential for career growth. Many companies prefer employees who can communicate confidently in English. It opens doors to better jobs and professional success.\nEnglish is also useful for traveling and using modern technology.\nLearning English builds confidence and helps express thoughts clearly. It makes communication easier and more effective. With regular practice, anyone can improve their English skills.\nIn conclusion, English is a powerful tool for personal and professional development. By learning English, we can expand our opportunities, build confidence, and succeed in a competitive world.",
+      "detection": null,
+      "ocr": {
+        "auto": {
+          "ok": true,
+          "used_engine": "easyocr",
+          "method": "easyocr(cpu)",
+          "confidence": 70.2,
+          "elapsed_sec": 4.77,
+          "predicted_text": "IMPORTANCE OF ENGLISH\nEnglish _is one %} themost important languages in\nthe world communication, education, business, and Itis Jlobal (anquage_used' tox technology:\nIxom . English helps people_connect with othexs countxies_and_cultutes\nEnglish' plays vital sle in education _ Many\nbooks , xeseasch_papexs, and online_xesounces ate\navailable in Engtish . Students who know English\ncan_access_bettex moxe knowledge Ceaxnio] @ps Italso oppoxtunities_and in impoving Xeading , gain\nwxiting , and \"speaking_skillts\ngnowth: In joday any \"s wold , English_is essential_for cateex companies_prelet who_can\ncommunicate\" conlidently,in_English. opens dooxs\nto bettest jobs and pokessional_success\nEnglish is-also useful for taveling and using\nmodexn\nLearning_ expness\" thoughts_cteaxly: builds_conlidence_and_helps It_makes_communication\neasies and more eflective . With xegular pactice ,\nanyone can impxove ' theix_English  skills\nIn_conclusion ,_ English_is a Powexkul_tool_Jor\npexsonal and pnofessional_development . English , we can 'expand outt eatning build\ncorgidence , and succeed_in_&_competitive_word",
+          "ref_chars": 1165,
+          "hyp_chars": 1099,
+          "char_dist": 372,
+          "cer": 0.3193,
+          "char_acc_pct": 68.07,
+          "ref_words": 170,
+          "hyp_words": 138,
+          "word_dist": 129,
+          "wer": 0.7588,
+          "word_acc_pct": 24.12
+        },
+        "vietocr": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 70.6,
+          "elapsed_sec": 12.02,
+          "predicted_text": "IMPORTANCE OF ENGLISH\n036000000099\ncommunication, education, business, and\nenglish heips people connect with other\n03010000009\nbooks, heseakch papers. and online xesounces ale\n036000000099\nmot chouledger 1 - 2000 trong m m proving\nand speaking skills\n1970 theo moth, Engline 1990 monded 19 the 1995\nImmunicate conjidently m Engian an opens doors\nto better jobs and professional success\nEnglish 15 also useful for traveling and\n0361000000099\nexpress thoughts clearly It makes communication\neasiex and more eyective with regular practice,\nanyone com improve them English and 1986\nIn conclusion English a powerful tool fox\n03610001960\nconfidence, and succed m a competure word",
+          "ref_chars": 1165,
+          "hyp_chars": 673,
+          "char_dist": 626,
+          "cer": 0.5373,
+          "char_acc_pct": 46.27,
+          "ref_words": 170,
+          "hyp_words": 100,
+          "word_dist": 121,
+          "wer": 0.7118,
+          "word_acc_pct": 28.82
+        },
+        "tesseract": {
+          "ok": true,
+          "used_engine": "tesseract",
+          "method": "gray_otsu+psm3",
+          "confidence": 67.2,
+          "elapsed_sec": 3.37,
+          "predicted_text": "IMPORTANCE OF ENGLISH\nEnglish is one. of the most important languages in\nthe world. It is a global fanguage used fot\n_ communication, ane min and tec nol .\n.Leaxning English h people connect with others\n_ from arene aa cultures.\nEnglish plays a vital xole in education. Many\nbooks, xeseaxch papers, and onfine_nesouxces ane\navailable in English. Students who know English\ncan. access. better tearnin Oe and ain\n.moxe_knowledge. It O. in impnoving xeading, |\nwaiting, and Speaking skills. a\nIn Joday's world, English_is essential for career\ngrowth. Many companies. prefer e ees. who. can\nTimmunicate’ confidently in. wok Bh opens doors\n__to. better jobs and ional success. -\n_English is. also us dnaveling and usin\nche fn lis a dee nd ie\nLearning. Engli ids confidence and h\n“tapes thongs ath ee on\neasier and more effective. With regular practice,\n_tanyone can improve theix. English skills.\n_.In conclusion, English isa tool for\n_.personal and professional development. By Learning\nEnglish, we can expand oun. oppoxtunities, build\n-confidence, and succeed in a competitive woud. _.",
+          "ref_chars": 1165,
+          "hyp_chars": 1082,
+          "char_dist": 231,
+          "cer": 0.1983,
+          "char_acc_pct": 80.17,
+          "ref_words": 170,
+          "hyp_words": 175,
+          "word_dist": 83,
+          "wer": 0.4882,
+          "word_acc_pct": 51.18
+        }
+      }
+    },
+    {
+      "id": "sample_stylized_en_01",
+      "path": "Mẫu ảnh thử/images.jpg",
+      "category": "stylized_en",
+      "lang": "eng",
+      "source": "local: Mẫu ảnh thử/images.jpg",
+      "note": "Chữ nghệ thuật tiếng Anh trên nền giấy cổ có đầu bút máy ở góc phải",
+      "width": 738,
+      "height": 415,
+      "expected_text": "Write on",
+      "detection": null,
+      "ocr": {
+        "auto": {
+          "ok": true,
+          "used_engine": "easyocr",
+          "method": "easyocr(cpu)",
+          "confidence": 79.5,
+          "elapsed_sec": 2.62,
+          "predicted_text": "Write Oh",
+          "ref_chars": 8,
+          "hyp_chars": 8,
+          "char_dist": 1,
+          "cer": 0.125,
+          "char_acc_pct": 87.5,
+          "ref_words": 2,
+          "hyp_words": 2,
+          "word_dist": 1,
+          "wer": 0.5,
+          "word_acc_pct": 50.0
+        },
+        "vietocr": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 91.9,
+          "elapsed_sec": 5.88,
+          "predicted_text": "Witeon",
+          "ref_chars": 8,
+          "hyp_chars": 6,
+          "char_dist": 2,
+          "cer": 0.25,
+          "char_acc_pct": 75.0,
+          "ref_words": 2,
+          "hyp_words": 1,
+          "word_dist": 2,
+          "wer": 1.0,
+          "word_acc_pct": 0.0
+        },
+        "tesseract": {
+          "ok": true,
+          "used_engine": "tesseract",
+          "method": "gray_otsu+psm3",
+          "confidence": 46.5,
+          "elapsed_sec": 1.25,
+          "predicted_text": "YWircle err",
+          "ref_chars": 8,
+          "hyp_chars": 11,
+          "char_dist": 7,
+          "cer": 0.875,
+          "char_acc_pct": 12.5,
+          "ref_words": 2,
+          "hyp_words": 2,
+          "word_dist": 2,
+          "wer": 1.0,
+          "word_acc_pct": 0.0
+        }
+      }
+    },
+    {
+      "id": "sample_stylized_en_02",
+      "path": "Mẫu ảnh thử/images (1).jpg",
+      "category": "stylized_en",
+      "lang": "eng",
+      "source": "local: Mẫu ảnh thử/images (1).jpg",
+      "note": "Chữ thư pháp tiếng Anh tương phản cao trên nền trắng",
+      "width": 554,
+      "height": 554,
+      "expected_text": "Made in Vietnam",
+      "detection": null,
+      "ocr": {
+        "auto": {
+          "ok": true,
+          "used_engine": "easyocr",
+          "method": "easyocr(cpu)",
+          "confidence": 56.8,
+          "elapsed_sec": 1.1,
+          "predicted_text": "Jltade\nOiguam",
+          "ref_chars": 15,
+          "hyp_chars": 13,
+          "char_dist": 10,
+          "cer": 0.6667,
+          "char_acc_pct": 33.33,
+          "ref_words": 3,
+          "hyp_words": 2,
+          "word_dist": 3,
+          "wer": 1.0,
+          "word_acc_pct": 0.0
+        },
+        "vietocr": {
+          "ok": true,
+          "used_engine": "vietocr",
+          "method": "vietocr(cpu)",
+          "confidence": 84.7,
+          "elapsed_sec": 2.08,
+          "predicted_text": "Made\nVielnam",
+          "ref_chars": 15,
+          "hyp_chars": 12,
+          "char_dist": 4,
+          "cer": 0.2667,
+          "char_acc_pct": 73.33,
+          "ref_words": 3,
+          "hyp_words": 2,
+          "word_dist": 2,
+          "wer": 0.6667,
+          "word_acc_pct": 33.33
+        },
+        "tesseract": {
+          "ok": true,
+          "used_engine": "tesseract",
+          "method": "gray_plain+psm11",
+          "confidence": 92.0,
+          "elapsed_sec": 0.9,
+          "predicted_text": "Made",
+          "ref_chars": 15,
+          "hyp_chars": 4,
+          "char_dist": 11,
+          "cer": 0.7333,
+          "char_acc_pct": 26.67,
+          "ref_words": 3,
+          "hyp_words": 1,
+          "word_dist": 2,
+          "wer": 0.6667,
+          "word_acc_pct": 33.33
+        }
+      }
+    }
+  ]
+}
